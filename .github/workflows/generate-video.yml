@@ -1,5 +1,5 @@
 
-name: Magix Video Engine V3
+name: Magix Video Engine V4 - Kokoro
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
 jobs:
   generate-video:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
 
     steps:
       - name: Checkout Repository
@@ -21,45 +21,58 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Verify Python Files
-        run: |
-          ls -la
-          test -f generate_video.py
-          test -f generate_voice.py
-
-      - name: Install Dependencies
+      - name: Install System Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-dejavu-mono
-          python -m pip install Pillow piper-tts
+          sudo apt-get install -y \
+            ffmpeg \
+            espeak-ng \
+            libsndfile1 \
+            fonts-dejavu-core \
+            fonts-dejavu-mono
 
-      - name: Download AI Voice Model
+      - name: Cache AI Models
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/pip
+          key: kokoro-v1-${{ runner.os }}
+
+      - name: Install Python Dependencies
         run: |
-          mkdir -p voices
+          python -m pip install --upgrade pip
 
-          BASE="https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium"
+          python -m pip install torch \
+            --index-url https://download.pytorch.org/whl/cpu
 
-          curl -fL --retry 3 "$BASE/en_US-lessac-medium.onnx" \
-            -o voices/en_US-lessac-medium.onnx
+          python -m pip install \
+            Pillow \
+            kokoro==0.9.4 \
+            soundfile \
+            numpy
 
-          curl -fL --retry 3 "$BASE/en_US-lessac-medium.onnx.json" \
-            -o voices/en_US-lessac-medium.onnx.json
+      - name: Verify Python Files
+        run: |
+          test -f generate_video.py
+          test -f generate_voice.py
 
       - name: Generate Animated Video
         run: |
           python -u generate_video.py
 
-      - name: Generate Voiceover and Subtitles
+      - name: Generate Natural AI Voiceover
         run: |
-          echo "Starting voice generation..."
           python -u generate_voice.py
-          echo "Voice generation completed."
 
       - name: Verify Final Video
         run: |
           ls -lh *.mp4 *.wav *.srt
           test -s python_lesson_final.mp4
-          ffprobe -v error -show_streams python_lesson_final.mp4
+
+          ffprobe -v error \
+            -show_streams python_lesson_final.mp4
+
           ffprobe -v error -select_streams a:0 \
             -show_entries stream=codec_name \
             -of csv=p=0 python_lesson_final.mp4 | grep -q aac
@@ -67,7 +80,7 @@ jobs:
       - name: Upload Final Video
         uses: actions/upload-artifact@v4
         with:
-          name: python-lesson-video-v3
+          name: python-lesson-video-v4
           path: |
             python_lesson_final.mp4
             narration.wav
