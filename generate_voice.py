@@ -1,14 +1,17 @@
 
 import subprocess
 import wave
-from pathlib import Path
-
 import numpy as np
 import soundfile as sf
+
+from pathlib import Path
 from kokoro import KPipeline
 
+# Voice configuration
 VOICE = "am_michael"
 SPEECH_SPEED = 0.95
+
+print("Initializing Kokoro TTS...", flush=True)
 
 pipeline = KPipeline(
     lang_code="a",
@@ -18,28 +21,29 @@ pipeline = KPipeline(
 
 Path("audio").mkdir(exist_ok=True)
 
-# Narration aligned with the existing video scenes
+# Conversational narration
 scenes = [
     {
         "start": 0,
         "end": 4,
-        "text": "Let's learn Python variables."
+        "text": "Let's learn Python variables!"
     },
     {
         "start": 4,
         "end": 12,
         "text": (
-            "A variable gives a name to a value. "
-            "Here, the name refers to the string Python."
+            "Think of a variable as a label. "
+            "Here, we're giving a name to the "
+            "word Python. Simple, right?"
         )
     },
     {
         "start": 12,
         "end": 25,
         "text": (
-            "Let's write some code. "
-            "First, assign the string Python "
-            "to a variable called name. "
+            "Let's see how this works. "
+            "First, create a variable called name, "
+            "and assign the string Python to it. "
             "Then, use the print function "
             "to display its value."
         )
@@ -48,18 +52,20 @@ scenes = [
         "start": 25,
         "end": 35,
         "text": (
-            "When we run this code, "
-            "Python assigns the value and then "
-            "prints it to the terminal."
+            "Now, watch what happens when "
+            "we run this code. "
+            "There it is! Python prints "
+            "the value we stored."
         )
     },
     {
         "start": 35,
         "end": 45,
         "text": (
-            "Remember, variables give names to values "
-            "so you can reuse them. "
-            "Follow PowerShell Academy for more."
+            "That's it! Variables help you "
+            "name and reuse values. "
+            "Try it yourself in our Python lab, "
+            "and follow PowerShell Academy for more."
         )
     }
 ]
@@ -96,24 +102,48 @@ for index, scene in enumerate(scenes):
 
     duration = scene["end"] - scene["start"]
 
-    print(f"Generating narration for scene {index + 1}")
+    print(
+        f"Generating natural narration for scene {index + 1}",
+        flush=True
+    )
 
-    # Generate speech using Piper
-    subprocess.run(
-        [
-            "piper",
-            "--model", VOICE_MODEL,
-            "--output_file", str(raw_file)
-        ],
-        input=scene["text"],
-        text=True,
-        check=True
+    # Generate natural speech using Kokoro
+    audio_chunks = []
+
+    generator = pipeline(
+        scene["text"],
+        voice=VOICE,
+        speed=SPEECH_SPEED,
+        split_pattern=r"\n+"
+    )
+
+    for graphemes, phonemes, audio in generator:
+
+        if audio is not None:
+            audio_chunks.append(
+                audio.detach().cpu().numpy()
+            )
+
+    if not audio_chunks:
+        raise RuntimeError("No audio generated")
+
+    combined_audio = np.concatenate(audio_chunks)
+
+    sf.write(
+        str(raw_file),
+        combined_audio,
+        24000,
+        subtype="PCM_16"
     )
 
     actual_duration = get_duration(raw_file)
 
-    # Speed up narration slightly if it exceeds
-    # the available scene duration.
+    print(
+        f"Narration duration: {actual_duration:.2f} seconds",
+        flush=True
+    )
+
+    # Adjust speech to match scene duration
     speed = max(1.0, actual_duration / duration)
 
     audio_filter = (
@@ -132,8 +162,9 @@ for index, scene in enumerate(scenes):
 
     audio_files.append(final_file)
 
-    # Split narration into short subtitle groups.
+    # Generate subtitles
     words = scene["text"].split()
+
     chunks = [
         words[i:i + 6]
         for i in range(0, len(words), 6)
@@ -164,8 +195,9 @@ for index, scene in enumerate(scenes):
         elapsed = end
 
 
-# Combine individual audio scenes
+# Combine narration from all scenes
 with open("audio/concat.txt", "w") as file:
+
     for audio_file in audio_files:
         file.write(f"file '{audio_file.name}'\n")
 
@@ -187,7 +219,9 @@ Path("subtitles.srt").write_text(
 )
 
 
-# Combine video, voiceover and subtitles
+# Combine video, narration and subtitles
+print("Creating final video...", flush=True)
+
 run([
     "ffmpeg", "-y",
     "-i", "python_lesson.mp4",
@@ -217,4 +251,7 @@ run([
     "python_lesson_final.mp4"
 ])
 
-print("Voiceover and subtitles added successfully!")
+print(
+    "Natural voiceover and subtitles added successfully!",
+    flush=True
+)
