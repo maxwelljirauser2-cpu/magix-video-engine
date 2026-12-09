@@ -3,7 +3,18 @@ import subprocess
 import wave
 from pathlib import Path
 
-VOICE_MODEL = "voices/en_US-lessac-medium.onnx"
+import numpy as np
+import soundfile as sf
+from kokoro import KPipeline
+
+VOICE = "am_michael"
+SPEECH_SPEED = 0.95
+
+pipeline = KPipeline(
+    lang_code="a",
+    repo_id="hexgrad/Kokoro-82M",
+    device="cpu"
+)
 
 Path("audio").mkdir(exist_ok=True)
 
