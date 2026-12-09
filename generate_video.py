@@ -1,5 +1,5 @@
 
-name: Magix Video Engine V5 - Automation
+name: Magix Video Engine V4 - Kokoro
 
 on:
   workflow_dispatch:
