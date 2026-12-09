@@ -3,12 +3,6 @@ name: Magix Video Engine
 
 on:
   workflow_dispatch:
-    inputs:
-      topic:
-        description: "Python lesson topic"
-        required: true
-        default: "Python Variables"
-        type: string
 
 permissions:
   contents: read
@@ -16,27 +10,21 @@ permissions:
 jobs:
   generate-video:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
 
     steps:
-      - name: Initialize Magix Video Engine
-        env:
-          TOPIC: ${{ inputs.topic }}
+      - name: Initialize Video Engine
         run: |
-          echo "Magix Video Engine Started"
-          echo "PowerShell Academy"
-          echo "Topic: $TOPIC"
+          echo "Magix Video Engine V2"
+          python3 --version
 
-      - name: Verify Python
-        run: python3 --version
-
-      - name: Install FFmpeg
+      - name: Install and Verify FFmpeg
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-
-      - name: Verify FFmpeg
-        run: ffmpeg -version
+          which ffmpeg
+          ffmpeg -version
 
       - name: Complete Test
-        run: echo "Video Engine is Ready!"
+        run: |
+          echo "Video Engine is Ready!"
