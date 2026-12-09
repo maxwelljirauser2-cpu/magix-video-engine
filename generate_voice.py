@@ -1,4 +1,5 @@
 
+import json
 import subprocess
 import wave
 import numpy as np
@@ -7,11 +8,20 @@ import soundfile as sf
 from pathlib import Path
 from kokoro import KPipeline
 
-# Voice configuration
+# Load dynamic lesson
+lesson = json.loads(
+    Path("lesson.json").read_text(encoding="utf-8")
+)
+
+scenes = lesson["scenes"]
+
 VOICE = "am_adam"
 SPEECH_SPEED = 0.95
 
-print("Initializing Kokoro TTS...", flush=True)
+print(
+    f'Generating narration for {lesson["topic"]}',
+    flush=True
+)
 
 pipeline = KPipeline(
     lang_code="a",
@@ -21,70 +31,39 @@ pipeline = KPipeline(
 
 Path("audio").mkdir(exist_ok=True)
 
-# Conversational narration
-scenes = [
-    {
-        "start": 0,
-        "end": 4,
-        "text": "Let's learn Python variables!"
-    },
-    {
-        "start": 4,
-        "end": 12,
-        "text": (
-            "Think of a variable as a label. "
-            "Here, we're giving a name to the "
-            "word Python. Simple, right?"
-        )
-    },
-    {
-        "start": 12,
-        "end": 25,
-        "text": (
-            "Let's see how this works. "
-            "First, create a variable called name, "
-            "and assign the string Python to it. "
-            "Then, use the print function "
-            "to display its value."
-        )
-    },
-    {
-        "start": 25,
-        "end": 35,
-        "text": (
-            "Now, watch what happens when "
-            "we run this code. "
-            "There it is! Python prints "
-            "the value we stored."
-        )
-    },
-    {
-        "start": 35,
-        "end": 45,
-        "text": (
-            "That's it! Variables help you "
-            "name and reuse values. "
-            "Try it yourself in our Python lab, "
-            "and follow PowerShell Academy for more."
-        )
-    }
-]
-
 
 def run(command):
-    subprocess.run(command, check=True)
+
+    subprocess.run(
+        command, check=True
+    )
 
 
 def get_duration(filename):
+
     with wave.open(str(filename), "rb") as audio:
-        return audio.getnframes() / audio.getframerate()
+
+        return (
+            audio.getnframes()
+            / audio.getframerate()
+        )
 
 
 def timestamp(seconds):
+
     milliseconds = round(seconds * 1000)
-    hours, remainder = divmod(milliseconds, 3600000)
-    minutes, remainder = divmod(remainder, 60000)
-    secs, millis = divmod(remainder, 1000)
+
+    hours, remainder = divmod(
+        milliseconds, 3600000
+    )
+
+    minutes, remainder = divmod(
+        remainder, 60000
+    )
+
+    secs, millis = divmod(
+        remainder, 1000
+    )
 
     return (
         f"{hours:02}:{minutes:02}:"
@@ -97,17 +76,23 @@ audio_files = []
 
 for index, scene in enumerate(scenes):
 
-    raw_file = Path(f"audio/raw_{index}.wav")
-    final_file = Path(f"audio/scene_{index}.wav")
+    raw_file = Path(
+        f"audio/raw_{index}.wav"
+    )
 
-    duration = scene["end"] - scene["start"]
+    final_file = Path(
+        f"audio/scene_{index}.wav"
+    )
+
+    duration = (
+        scene["end"] - scene["start"]
+    )
 
     print(
-        f"Generating natural narration for scene {index + 1}",
+        f"Generating scene {index + 1}",
         flush=True
     )
 
-    # Generate natural speech using Kokoro
     audio_chunks = []
 
     generator = pipeline(
@@ -120,6 +105,7 @@ for index, scene in enumerate(scenes):
     for graphemes, phonemes, audio in generator:
 
         if audio is not None:
+
             audio_chunks.append(
                 audio.detach().cpu().numpy()
             )
@@ -127,7 +113,9 @@ for index, scene in enumerate(scenes):
     if not audio_chunks:
         raise RuntimeError("No audio generated")
 
-    combined_audio = np.concatenate(audio_chunks)
+    combined_audio = np.concatenate(
+        audio_chunks
+    )
 
     sf.write(
         str(raw_file),
@@ -138,13 +126,18 @@ for index, scene in enumerate(scenes):
 
     actual_duration = get_duration(raw_file)
 
-    print(
-        f"Narration duration: {actual_duration:.2f} seconds",
-        flush=True
+    speed = max(
+        1.0,
+        actual_duration / duration
     )
 
-    # Adjust speech to match scene duration
-    speed = max(1.0, actual_duration / duration)
+    if speed > 1.15:
+
+        print(
+            f"WARNING: Scene {index + 1} "
+            "narration may sound rushed.",
+            flush=True
+        )
 
     audio_filter = (
         f"atempo={speed},"
@@ -180,7 +173,9 @@ for index, scene in enumerate(scenes):
     for chunk in chunks:
 
         chunk_duration = (
-            spoken_duration * len(chunk) / len(words)
+            spoken_duration
+            * len(chunk)
+            / len(words)
         )
 
         end = elapsed + chunk_duration
@@ -195,11 +190,17 @@ for index, scene in enumerate(scenes):
         elapsed = end
 
 
-# Combine narration from all scenes
-with open("audio/concat.txt", "w") as file:
+# Combine narration
+with open(
+    "audio/concat.txt", "w",
+    encoding="utf-8"
+) as file:
 
     for audio_file in audio_files:
-        file.write(f"file '{audio_file.name}'\n")
+
+        file.write(
+            f"file '{audio_file.name}'\n"
+        )
 
 
 run([
@@ -219,9 +220,7 @@ Path("subtitles.srt").write_text(
 )
 
 
-# Combine video, narration and subtitles
-print("Creating final video...", flush=True)
-
+# Create final video
 run([
     "ffmpeg", "-y",
     "-i", "python_lesson.mp4",
@@ -252,6 +251,6 @@ run([
 ])
 
 print(
-    "Natural voiceover and subtitles added successfully!",
+    "Dynamic lesson completed successfully!",
     flush=True
 )
