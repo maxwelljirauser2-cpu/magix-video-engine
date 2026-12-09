@@ -1,1 +1,51 @@
-{object}
+
+{
+  "series": "Python Made Simple",
+  "episode": "002",
+  "topic": "Python Lists",
+  "hook": "How do you store multiple values in Python?",
+  "concept_heading": "What is a list?",
+  "explanation": "A list stores multiple values in a single variable.",
+  "visual_value": "[10, 20, 30]",
+  "visual_label": "numbers",
+  "code": [
+    "numbers = [10, 20, 30]",
+    "print(numbers[0])"
+  ],
+  "output": "10",
+  "code_explanation": "Use an index to access an item.",
+  "takeaway": "Lists store multiple values. Indexing starts at zero.",
+  "cta": "Follow PowerShell Academy for more.",
+  "website": "pylabs.powershellacademy.com",
+  "scenes": [
+    {
+      "start": 0,
+      "end": 4,
+      "text": "Let's explore Python lists!"
+    },
+    {
+      "start": 4,
+      "end": 12,
+      "text": "Imagine storing several values together. That's exactly what a Python list allows you to do."
+    },
+    {
+      "start": 12,
+      "end": 25,
+      "text": "Here, we create a list containing three numbers. To access the first number, we use index zero inside square brackets."
+    },
+    {
+      "start": 25,
+      "end": 35,
+      "text": "Now let's run the code. Notice that Python prints ten, the first item in our list."
+    },
+    {
+      "start": 35,
+      "end": 45,
+      "text": "Remember, list indexing starts at zero. Try this in our Python lab and follow PowerShell Academy for more."
+    }
+  ],
+  "facebook": {
+    "caption": "Learn Python Lists in just 45 seconds! Did you know Python indexing starts at zero?",
+    "hashtags": "#Python #LearnPython #PythonProgramming #PowerShellAcademy #Coding"
+  }
+}
