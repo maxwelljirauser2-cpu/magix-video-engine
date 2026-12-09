@@ -1,0 +1,22 @@
+name: Test Make Dispatch
+
+on:
+  workflow_dispatch:
+    inputs:
+      lesson_json:
+        description: "Test JSON input"
+        required: false
+        type: string
+        default: ""
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verify Input
+        env:
+          LESSON_JSON: ${{ inputs.lesson_json }}
+        run: |
+          echo "Make.com connection successful"
+          printf '%s\n' "$LESSON_JSON"
