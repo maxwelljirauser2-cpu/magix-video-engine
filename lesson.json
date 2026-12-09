@@ -1,11 +1,10 @@
-
 {
   "series": "Python Made Simple",
   "episode": "002",
   "topic": "Python Lists",
-  "hook": "How do you store multiple values in Python?",
+  "hook": "Stop making separate variables for every value. Use a list instead.",
   "concept_heading": "What is a list?",
-  "explanation": "A list stores multiple values in a single variable.",
+  "explanation": "A list holds an ordered collection of values in a single variable.",
   "visual_value": "[10, 20, 30]",
   "visual_label": "numbers",
   "code": [
@@ -13,39 +12,39 @@
     "print(numbers[0])"
   ],
   "output": "10",
-  "code_explanation": "Use an index to access an item.",
-  "takeaway": "Lists store multiple values. Indexing starts at zero.",
-  "cta": "Follow PowerShell Academy for more.",
+  "code_explanation": "Python lists use zero-based indexing to access specific items.",
+  "takeaway": "Lists store multiple items, and indexing always starts at zero.",
+  "cta": "Practice this live at pylabs.powershellacademy.com.",
   "website": "pylabs.powershellacademy.com",
   "scenes": [
     {
       "start": 0,
       "end": 4,
-      "text": "Let's explore Python lists!"
+      "text": "Stop making separate variables for every value. Use a list instead."
     },
     {
       "start": 4,
       "end": 12,
-      "text": "Imagine storing several values together. That's exactly what a Python list allows you to do."
+      "text": "A list holds an ordered collection of values inside a single variable."
     },
     {
       "start": 12,
       "end": 25,
-      "text": "Here, we create a list containing three numbers. To access the first number, we use index zero inside square brackets."
+      "text": "Here, we store three numbers. We use index zero in square brackets to grab the first item."
     },
     {
       "start": 25,
       "end": 35,
-      "text": "Now let's run the code. Notice that Python prints ten, the first item in our list."
+      "text": "Running the code outputs ten, because Python indexing starts at zero."
     },
     {
       "start": 35,
       "end": 45,
-      "text": "Remember, list indexing starts at zero. Try this in our Python lab and follow PowerShell Academy for more."
+      "text": "Master list indexing today. Practice now at pylabs.powershellacademy.com."
     }
   ],
   "facebook": {
-    "caption": "Learn Python Lists in just 45 seconds! Did you know Python indexing starts at zero?",
-    "hashtags": "#Python #LearnPython #PythonProgramming #PowerShellAcademy #Coding"
+    "caption": "Master Python Lists in 45 seconds. Discover how zero-based indexing lets you access data instantly.",
+    "hashtags": "#Python #LearnPython #PythonLists #CodingTips #PowerShellAcademy"
   }
 }
