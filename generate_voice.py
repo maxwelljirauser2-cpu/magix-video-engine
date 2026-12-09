@@ -8,7 +8,7 @@ from pathlib import Path
 from kokoro import KPipeline
 
 # Voice configuration
-VOICE = "am_michael"
+VOICE = "am_adam"
 SPEECH_SPEED = 0.95
 
 print("Initializing Kokoro TTS...", flush=True)
