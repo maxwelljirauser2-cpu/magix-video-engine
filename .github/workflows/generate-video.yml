@@ -1,5 +1,5 @@
 
-name: Magix Video Engine
+name: Magix Video Engine V3
 
 on:
   workflow_dispatch:
@@ -10,27 +10,67 @@ permissions:
 jobs:
   generate-video:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify Python Files
+        run: |
+          ls -la
+          test -f generate_video.py
+          test -f generate_voice.py
+
       - name: Install Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-dejavu-core
-          python3 -m pip install Pillow
+          sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-dejavu-mono
+          python -m pip install Pillow piper-tts
 
-      - name: Generate Python Video
-        run: python3 generate_video.py
+      - name: Download AI Voice Model
+        run: |
+          mkdir -p voices
 
-      - name: Upload Generated Video
+          BASE="https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium"
+
+          curl -fL --retry 3 "$BASE/en_US-lessac-medium.onnx" \
+            -o voices/en_US-lessac-medium.onnx
+
+          curl -fL --retry 3 "$BASE/en_US-lessac-medium.onnx.json" \
+            -o voices/en_US-lessac-medium.onnx.json
+
+      - name: Generate Animated Video
+        run: |
+          python -u generate_video.py
+
+      - name: Generate Voiceover and Subtitles
+        run: |
+          echo "Starting voice generation..."
+          python -u generate_voice.py
+          echo "Voice generation completed."
+
+      - name: Verify Final Video
+        run: |
+          ls -lh *.mp4 *.wav *.srt
+          test -s python_lesson_final.mp4
+          ffprobe -v error -show_streams python_lesson_final.mp4
+          ffprobe -v error -select_streams a:0 \
+            -show_entries stream=codec_name \
+            -of csv=p=0 python_lesson_final.mp4 | grep -q aac
+
+      - name: Upload Final Video
         uses: actions/upload-artifact@v4
         with:
-          name: python-lesson-video
-          path: python_lesson.mp4
+          name: python-lesson-video-v3
+          path: |
+            python_lesson_final.mp4
+            narration.wav
+            subtitles.srt
           retention-days: 1
-
-      - name: Complete
-        run: echo "Magix Video Generated Successfully!"
+          if-no-files-found: error
