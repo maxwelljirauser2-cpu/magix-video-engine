@@ -1,12 +1,19 @@
 
-from PIL import Image, ImageDraw, ImageFont
+import json
 import subprocess
-import textwrap
+
+from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path
+
+# Load dynamic lesson
+lesson = json.loads(
+    Path("lesson.json").read_text(encoding="utf-8")
+)
 
 WIDTH = 1080
 HEIGHT = 1920
 FPS = 24
+DURATION = lesson["scenes"][-1]["end"]
 
 BG = "#0B1426"
 WHITE = "#FFFFFF"
@@ -17,7 +24,9 @@ MUTED = "#94A3B8"
 
 FONT_DIR = "/usr/share/fonts/truetype/dejavu/"
 
+
 def font(size, bold=False, mono=False):
+
     if mono:
         name = "DejaVuSansMono.ttf"
     elif bold:
@@ -25,17 +34,38 @@ def font(size, bold=False, mono=False):
     else:
         name = "DejaVuSans.ttf"
 
-    return ImageFont.truetype(FONT_DIR + name, size)
+    return ImageFont.truetype(
+        FONT_DIR + name, size
+    )
+
 
 TITLE = font(70, bold=True)
 HEADING = font(52, bold=True)
 BODY = font(42)
 SMALL = font(32)
-CODE = font(46, mono=True)
 
-Path("frames").mkdir(exist_ok=True)
+
+def fitted_font(draw, text, size, max_width,
+                bold=False, mono=False):
+
+    while size > 12:
+
+        selected = font(
+            size, bold=bold, mono=mono
+        )
+
+        if draw.textlength(
+            text, font=selected
+        ) <= max_width:
+            return selected
+
+        size -= 2
+
+    return font(12, bold=bold, mono=mono)
+
 
 def centered(draw, text, y, selected_font, color):
+
     draw.text(
         (WIDTH // 2, y),
         text,
@@ -44,34 +74,80 @@ def centered(draw, text, y, selected_font, color):
         anchor="mt"
     )
 
+
+def heading(draw, text, y, color=YELLOW, size=60):
+
+    selected = fitted_font(
+        draw, text, size, 940, bold=True
+    )
+
+    centered(draw, text, y, selected, color)
+
+
 def paragraph(draw, text, y, color=WHITE):
-    lines = textwrap.wrap(text, width=34)
+
+    words = text.split()
+    lines = []
+    current = ""
+
+    for word in words:
+
+        candidate = f"{current} {word}".strip()
+
+        if draw.textlength(
+            candidate, font=BODY
+        ) <= 900:
+
+            current = candidate
+
+        else:
+
+            if current:
+                lines.append(current)
+
+            current = word
+
+    if current:
+        lines.append(current)
 
     for line in lines:
-        centered(draw, line, y, BODY, color)
-        y += 65
+
+        selected = fitted_font(
+            draw, line, 42, 900
+        )
+
+        centered(
+            draw, line, y, selected, color
+        )
+
+        y += 62
+
 
 def create_base():
-    image = Image.new("RGB", (WIDTH, HEIGHT), BG)
+
+    image = Image.new(
+        "RGB", (WIDTH, HEIGHT), BG
+    )
+
     draw = ImageDraw.Draw(image)
 
     centered(
         draw,
         "POWERSHELL ACADEMY",
-        130,
-        SMALL,
-        CYAN
+        130, SMALL, CYAN
+    )
+
+    heading(
+        draw,
+        lesson["series"],
+        210, WHITE, 52
     )
 
     centered(
         draw,
-        "Python Made Simple",
-        210,
-        HEADING,
-        WHITE
+        f'EP {lesson["episode"]}',
+        300, SMALL, CYAN
     )
-
-    centered(draw, "EP 001", 300, SMALL, CYAN)
 
     draw.line(
         (80, 380, 1000, 380),
@@ -82,20 +158,17 @@ def create_base():
     centered(
         draw,
         "Practice Python Online",
-        1630,
-        SMALL,
-        WHITE
+        1630, SMALL, WHITE
     )
 
-    centered(
+    heading(
         draw,
-        "pylabs.powershellacademy.com",
-        1690,
-        SMALL,
-        CYAN
+        lesson["website"],
+        1690, CYAN, 32
     )
 
     return image, draw
+
 
 def code_editor(draw, lines, highlight=-1):
 
@@ -110,6 +183,7 @@ def code_editor(draw, lines, highlight=-1):
         (145, "#FACC15"),
         (180, "#22C55E")
     ]:
+
         draw.ellipse(
             (x, 735, x + 20, 755),
             fill=color
@@ -122,29 +196,53 @@ def code_editor(draw, lines, highlight=-1):
         fill=MUTED
     )
 
+    source = lesson["code"]
+
+    longest = max(
+        source, key=len, default=""
+    )
+
+    line_height = min(
+        85, 300 // max(1, len(source))
+    )
+
+    code_font = fitted_font(
+        draw,
+        longest,
+        min(46, int(line_height * 0.7)),
+        780,
+        mono=True
+    )
+
     for index, line in enumerate(lines):
-        y = 830 + index * 100
+
+        y = 810 + index * line_height
 
         if index == highlight:
+
             draw.rounded_rectangle(
-                (90, y - 12, 990, y + 65),
+                (
+                    90, y - 5,
+                    990, y + line_height - 5
+                ),
                 radius=10,
                 fill="#334155"
             )
 
         draw.text(
-            (120, y),
+            (110, y),
             str(index + 1),
-            font=SMALL,
+            font=font(min(28, line_height)),
             fill=MUTED
         )
 
         draw.text(
-            (190, y),
+            (180, y),
             line,
-            font=CODE,
+            font=code_font,
             fill=GREEN if index == 0 else CYAN
         )
+
 
 def terminal(draw, output=""):
 
@@ -155,163 +253,237 @@ def terminal(draw, output=""):
     )
 
     draw.text(
-        (110, 1220),
+        (110, 1210),
         "TERMINAL OUTPUT",
         font=SMALL,
         fill=GREEN
     )
 
-    draw.text(
-        (110, 1320),
-        output,
-        font=CODE,
-        fill=WHITE
+    lines = str(output).splitlines()
+
+    line_height = min(
+        55, 180 // max(1, len(lines))
     )
+
+    for index, line in enumerate(lines):
+
+        selected = fitted_font(
+            draw,
+            line,
+            min(46, int(line_height * 0.8)),
+            850,
+            mono=True
+        )
+
+        draw.text(
+            (110, 1270 + index * line_height),
+            line,
+            font=selected,
+            fill=WHITE
+        )
+
+
+def typed_code(progress):
+
+    source = lesson["code"]
+
+    total = sum(
+        len(line) + 3 for line in source
+    )
+
+    remaining = int(total * progress)
+
+    visible = []
+
+    for line in source:
+
+        visible.append(
+            line[:max(0, remaining)]
+        )
+
+        remaining -= len(line) + 3
+
+    return visible
+
 
 def render_frame(t):
 
     image, draw = create_base()
 
-    # Scene 1: Introduction
-    if t < 4:
+    scenes = lesson["scenes"]
 
-        centered(
-            draw, "Python Variables",
-            600, TITLE, YELLOW
+    # Scene 1: Introduction
+    if t < scenes[0]["end"]:
+
+        heading(
+            draw,
+            lesson["topic"],
+            600,
+            size=70
         )
 
         paragraph(
             draw,
-            "How does Python remember information?",
+            lesson["hook"],
             850
         )
 
-        centered(
-            draw, "Learn in 45 seconds",
-            1150, HEADING, CYAN
+        heading(
+            draw,
+            f"Learn in {DURATION} seconds",
+            1150,
+            CYAN,
+            52
         )
 
-    # Scene 2: Explanation
-    elif t < 12:
+    # Scene 2: Concept explanation
+    elif t < scenes[1]["end"]:
 
-        centered(
-            draw, "What is a variable?",
-            480, HEADING, YELLOW
+        heading(
+            draw,
+            lesson["concept_heading"],
+            480
         )
 
         paragraph(
             draw,
-            "A variable gives a name to a value.",
+            lesson["explanation"],
             650
         )
 
         draw.rounded_rectangle(
-            (300, 900, 780, 1150),
+            (120, 900, 960, 1150),
             radius=30,
             fill="#1E40AF"
         )
 
-        centered(
-            draw, '"Python"',
-            970, TITLE, WHITE
+        heading(
+            draw,
+            lesson["visual_value"],
+            970,
+            WHITE,
+            70
         )
 
-        centered(
-            draw, "name",
-            1190, HEADING, CYAN
+        heading(
+            draw,
+            lesson["visual_label"],
+            1190,
+            CYAN,
+            52
         )
 
     # Scene 3: Animated code
-    elif t < 25:
+    elif t < scenes[2]["end"]:
 
-        centered(
-            draw, "Let's write some code",
-            490, HEADING, YELLOW
-        )
-
-        source = [
-            'name = "Python"',
-            'print(name)'
-        ]
-
-        elapsed = t - 12
-        visible = int(elapsed * 4)
-
-        first = source[0][:visible]
-
-        second = source[1][
-            :max(0, visible - len(source[0]) - 5)
-        ]
-
-        code_editor(draw, [first, second])
-
-        paragraph(
+        heading(
             draw,
-            "Assign a value, then print it.",
-            1250
+            "Let's write some code",
+            490
         )
 
-    # Scene 4: Execution
-    elif t < 35:
+        start = scenes[2]["start"]
+        end = scenes[2]["end"]
 
-        centered(
-            draw, "Run the code",
-            490, HEADING, YELLOW
+        progress = min(
+            1.0,
+            (t - start) / ((end - start) * 0.75)
         )
-
-        highlight = 0 if t < 28 else 1
 
         code_editor(
             draw,
-            ['name = "Python"', 'print(name)'],
+            typed_code(progress)
+        )
+
+        paragraph(
+            draw,
+            lesson["code_explanation"],
+            1250
+        )
+
+    # Scene 4: Execution animation
+    elif t < scenes[3]["end"]:
+
+        heading(
+            draw,
+            "Run the code",
+            490
+        )
+
+        start = scenes[3]["start"]
+        end = scenes[3]["end"]
+
+        progress = (t - start) / (end - start)
+
+        highlight = min(
+            len(lesson["code"]) - 1,
+            int(progress * len(lesson["code"]))
+        )
+
+        code_editor(
+            draw,
+            lesson["code"],
             highlight
         )
 
         terminal(
             draw,
-            "Python" if t >= 29 else ""
+            lesson["output"]
+            if progress >= 0.4 else ""
         )
 
     # Scene 5: Takeaway
     else:
 
-        centered(
-            draw, "Key Takeaway",
-            520, TITLE, YELLOW
+        heading(
+            draw,
+            "Key Takeaway",
+            520,
+            size=70
         )
 
         paragraph(
             draw,
-            "Variables give names to values so you can reuse them.",
+            lesson["takeaway"],
             750
         )
 
-        centered(
-            draw, "Try it yourself!",
-            1100, HEADING, CYAN
+        heading(
+            draw,
+            "Try it yourself!",
+            1100,
+            CYAN
         )
 
         paragraph(
             draw,
-            "Follow PowerShell Academy for the next lesson.",
+            lesson["cta"],
             1250
         )
 
-    # Animated progress bar
+    # Progress bar
     draw.rectangle(
         (70, 1770, 1010, 1785),
         fill="#334155"
     )
 
     draw.rectangle(
-        (70, 1770, 70 + int(940 * t / 45), 1785),
+        (
+            70, 1770,
+            70 + int(940 * t / DURATION),
+            1785
+        ),
         fill=CYAN
     )
 
     return image
 
-# Stream frames directly to FFmpeg
-# Avoid saving hundreds of temporary PNG files.
+
+print(
+    f'Generating EP {lesson["episode"]}: '
+    f'{lesson["topic"]}',
+    flush=True
+)
 
 command = [
     "ffmpeg",
@@ -334,19 +506,31 @@ process = subprocess.Popen(
     stdin=subprocess.PIPE
 )
 
-for frame_number in range(45 * FPS):
+for frame_number in range(
+    round(DURATION * FPS)
+):
 
     t = frame_number / FPS
+
     frame = render_frame(t)
 
-    process.stdin.write(frame.tobytes())
+    process.stdin.write(
+        frame.tobytes()
+    )
 
     if frame_number % (FPS * 5) == 0:
-        print(f"Rendering: {int(t)} seconds", flush=True)
+
+        print(
+            f"Rendering: {int(t)} seconds",
+            flush=True
+        )
 
 process.stdin.close()
 
 if process.wait() != 0:
     raise RuntimeError("FFmpeg rendering failed")
 
-print("Animated Python video generated successfully!")
+print(
+    "Dynamic video generated successfully!",
+    flush=True
+)
