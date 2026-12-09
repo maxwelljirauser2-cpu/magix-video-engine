@@ -2,7 +2,7 @@
   "series": "Python Made Simple",
   "episode": "002",
   "topic": "Python Lists",
-  "hook": "Stop making separate variables for every value. Use a list instead.",
+  "hook": "Stop making separate variables for every single value. Use a list instead.",
   "concept_heading": "What is a list?",
   "explanation": "A list holds an ordered collection of values in a single variable.",
   "visual_value": "[10, 20, 30]",
@@ -20,7 +20,7 @@
     {
       "start": 0,
       "end": 4,
-      "text": "Stop making separate variables for every value. Use a list instead."
+      "text": "Stop making separate variables for every single value. Use a list instead."
     },
     {
       "start": 4,
