@@ -1,0 +1,67 @@
+
+name: Test Facebook API
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-facebook:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Test Facebook Page connectivity
+        env:
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+        run: |
+          python3 <<'PY'
+          import os
+          import json
+          import urllib.request
+          import urllib.error
+
+          page_id = os.environ["FACEBOOK_PAGE_ID"]
+          token = os.environ["FACEBOOK_PAGE_ACCESS_TOKEN"]
+
+          if not page_id or not token:
+              raise SystemExit("Facebook secrets are missing.")
+
+          url = (
+              f"https://graph.facebook.com/v24.0/{page_id}"
+              "?fields=id,name"
+          )
+
+          request = urllib.request.Request(
+              url,
+              headers={"Authorization": f"Bearer {token}"}
+          )
+
+          print("Testing Facebook API connectivity...")
+
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  data = json.load(response)
+
+              if data.get("id") != page_id:
+                  raise SystemExit("Facebook Page ID mismatch.")
+
+              print("Facebook API connection successful!")
+              print("Page ID:", data["id"])
+              print("Page Name:", data["name"])
+              print("Page connectivity verified.")
+
+          except urllib.error.HTTPError as error:
+              data = json.loads(error.read())
+              details = data.get("error", {})
+              print("Facebook API connection failed.")
+              print("HTTP status:", error.code)
+              print("Error code:", details.get("code"))
+              print("Error type:", details.get("type"))
+              raise SystemExit(1)
+
+          except urllib.error.URLError:
+              raise SystemExit("Facebook API network connection failed.")
+          PY
