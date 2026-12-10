@@ -1,0 +1,88 @@
+
+{
+  "schema_version": "1.0",
+  "series": "Python Made Simple",
+  "episode": "003",
+  "topic": "Python Dictionaries",
+  "brand": "PowerShell Academy",
+  "website": "pylabs.powershellacademy.com",
+  "voice": "am_adam",
+  "speed": 0.95,
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook",
+      "title": "Python Dictionaries",
+      "subtitle": "Give your data a name",
+      "narration": "What if you could access your data using a name instead of a number?"
+    },
+    {
+      "id": "concept",
+      "type": "concept",
+      "title": "Keys and Values",
+      "description": "A dictionary stores key-value pairs.",
+      "narration": "Python dictionaries store information as key-value pairs."
+    },
+    {
+      "id": "create_dictionary",
+      "type": "key_value",
+      "variable": "student",
+      "items": [
+        {
+          "key": "name",
+          "value": "Alex"
+        },
+        {
+          "key": "age",
+          "value": 25
+        }
+      ],
+      "code": [
+        "student = {",
+        "    \"name\": \"Alex\",",
+        "    \"age\": 25",
+        "}"
+      ],
+      "narration": "Here, name maps to Alex, and age maps to twenty-five."
+    },
+    {
+      "id": "access_name",
+      "type": "key_access",
+      "variable": "student",
+      "key": "name",
+      "code": [
+        "print(student[\"name\"])"
+      ],
+      "output": "Alex",
+      "narration": "To retrieve a value, simply use its key. The name key returns Alex."
+    },
+    {
+      "id": "access_age",
+      "type": "key_access",
+      "variable": "student",
+      "key": "age",
+      "code": [
+        "print(student[\"age\"])"
+      ],
+      "output": "25",
+      "narration": "And accessing the age key returns twenty-five."
+    },
+    {
+      "id": "takeaway",
+      "type": "cta",
+      "title": "Keys unlock values.",
+      "subtitle": "Learn Python by doing.",
+      "narration": "Dictionaries make accessing named data simple. Practice Python at PowerShell Academy."
+    }
+  ],
+  "facebook": {
+    "caption": "Learn how Python dictionaries store and retrieve data using keys and values.",
+    "hashtags": [
+      "#Python",
+      "#LearnPython",
+      "#PythonDictionaries",
+      "#Coding",
+      "#PowerShellAcademy"
+    ]
+  }
+}
