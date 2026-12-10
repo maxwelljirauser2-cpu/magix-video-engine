@@ -1,0 +1,315 @@
+
+{
+  "schema_version": "1.2",
+  "engine": "Magix V4.2",
+  "defaults": {
+    "brand": "PowerShell Academy",
+    "website": "pylabs.powershellacademy.com",
+    "voice": "am_adam",
+    "speed": 0.95,
+    "language": "Python",
+    "target_duration_seconds": 45,
+    "min_duration_seconds": 25,
+    "max_duration_seconds": 60,
+    "target_narration_words": 90,
+    "max_code_lines": 6,
+    "max_collection_items": 5,
+    "max_dictionary_items": 4
+  },
+  "global_rules": [
+    "Always begin with a hook scene.",
+    "Always finish with a cta scene.",
+    "Teach one primary concept per video.",
+    "Use beginner-friendly English.",
+    "Use short, natural narration sentences.",
+    "Do not generate executable Manim code.",
+    "Use only supported animation component types.",
+    "Every scene must have a unique id.",
+    "Every scene must contain narration.",
+    "All displayed code must be technically accurate.",
+    "Displayed output must match the example.",
+    "Use simulated infrastructure data when necessary.",
+    "Do not expose passwords, API keys or credentials.",
+    "Do not include timestamps or fixed scene durations.",
+    "The voice engine determines scene timing.",
+    "Use key_access only after key_value or another key_access.",
+    "Use index_access only after collection or another index_access.",
+    "Do not insert unrelated scenes between a collection and its access scenes.",
+    "Do not insert unrelated scenes between a dictionary and its access scenes.",
+    "Facebook hashtags must be an array of strings."
+  ],
+  "templates": {
+    "concept_demo": {
+      "name": "Concept Demonstration",
+      "description": "Introduce a single Python concept using a simple example.",
+      "min_scenes": 4,
+      "max_scenes": 6,
+      "target_words": 85,
+      "sequence": [
+        {
+          "role": "attention",
+          "allowed_types": ["hook"],
+          "required": true
+        },
+        {
+          "role": "explain",
+          "allowed_types": ["concept"],
+          "required": true
+        },
+        {
+          "role": "demonstrate",
+          "allowed_types": [
+            "variable",
+            "transform",
+            "function",
+            "code_output",
+            "comparison"
+          ],
+          "required": true
+        },
+        {
+          "role": "reinforce",
+          "allowed_types": [
+            "code_output",
+            "quiz",
+            "concept"
+          ],
+          "required": false
+        },
+        {
+          "role": "finish",
+          "allowed_types": ["cta"],
+          "required": true
+        }
+      ]
+    },
+    "visual_explanation": {
+      "name": "Visual Explanation",
+      "description": "Explain collections and relationships through animated objects.",
+      "min_scenes": 4,
+      "max_scenes": 7,
+      "target_words": 90,
+      "sequence": [
+        {
+          "role": "attention",
+          "allowed_types": ["hook"],
+          "required": true
+        },
+        {
+          "role": "explain",
+          "allowed_types": ["concept"],
+          "required": true
+        },
+        {
+          "role": "visualize",
+          "allowed_types": [
+            "collection",
+            "key_value"
+          ],
+          "required": true
+        },
+        {
+          "role": "interact",
+          "allowed_types": [
+            "index_access",
+            "key_access"
+          ],
+          "required": false,
+          "max_repeats": 2
+        },
+        {
+          "role": "reinforce",
+          "allowed_types": [
+            "quiz",
+            "code_output"
+          ],
+          "required": false
+        },
+        {
+          "role": "finish",
+          "allowed_types": ["cta"],
+          "required": true
+        }
+      ]
+    },
+    "code_walkthrough": {
+      "name": "Code Walkthrough",
+      "description": "Explain Python code and visually demonstrate its behavior.",
+      "min_scenes": 4,
+      "max_scenes": 7,
+      "target_words": 100,
+      "sequence": [
+        {
+          "role": "attention",
+          "allowed_types": ["hook"],
+          "required": true
+        },
+        {
+          "role": "explain",
+          "allowed_types": ["concept"],
+          "required": true
+        },
+        {
+          "role": "demonstrate",
+          "allowed_types": [
+            "variable",
+            "collection",
+            "key_value",
+            "loop",
+            "condition",
+            "function",
+            "transform",
+            "code_output"
+          ],
+          "required": true,
+          "max_repeats": 2
+        },
+        {
+          "role": "show_result",
+          "allowed_types": [
+            "code_output",
+            "index_access",
+            "key_access"
+          ],
+          "required": false
+        },
+        {
+          "role": "reinforce",
+          "allowed_types": ["quiz"],
+          "required": false
+        },
+        {
+          "role": "finish",
+          "allowed_types": ["cta"],
+          "required": true
+        }
+      ]
+    },
+    "practical_use_case": {
+      "name": "Practical Use Case",
+      "description": "Solve a realistic infrastructure or data processing problem.",
+      "min_scenes": 4,
+      "max_scenes": 7,
+      "target_words": 105,
+      "sequence": [
+        {
+          "role": "attention",
+          "allowed_types": ["hook"],
+          "required": true
+        },
+        {
+          "role": "introduce_problem",
+          "allowed_types": [
+            "concept",
+            "variable",
+            "collection",
+            "key_value"
+          ],
+          "required": true
+        },
+        {
+          "role": "solve_problem",
+          "allowed_types": [
+            "transform",
+            "condition",
+            "function",
+            "loop",
+            "code_output"
+          ],
+          "required": true,
+          "max_repeats": 3
+        },
+        {
+          "role": "show_benefit",
+          "allowed_types": [
+            "comparison",
+            "code_output",
+            "concept"
+          ],
+          "required": false
+        },
+        {
+          "role": "finish",
+          "allowed_types": ["cta"],
+          "required": true
+        }
+      ]
+    },
+    "comparison": {
+      "name": "Technical Comparison",
+      "description": "Compare two concepts, approaches or technologies.",
+      "min_scenes": 4,
+      "max_scenes": 6,
+      "target_words": 85,
+      "sequence": [
+        {
+          "role": "attention",
+          "allowed_types": ["hook"],
+          "required": true
+        },
+        {
+          "role": "introduce",
+          "allowed_types": ["concept"],
+          "required": true
+        },
+        {
+          "role": "compare",
+          "allowed_types": ["comparison"],
+          "required": true,
+          "max_repeats": 2
+        },
+        {
+          "role": "demonstrate",
+          "allowed_types": [
+            "code_output",
+            "concept"
+          ],
+          "required": false
+        },
+        {
+          "role": "finish",
+          "allowed_types": ["cta"],
+          "required": true
+        }
+      ]
+    },
+    "daily_quiz": {
+      "name": "Daily Coding Quiz",
+      "description": "Present a short Python question and reveal the answer.",
+      "min_scenes": 4,
+      "max_scenes": 5,
+      "target_words": 65,
+      "sequence": [
+        {
+          "role": "attention",
+          "allowed_types": ["hook"],
+          "required": true
+        },
+        {
+          "role": "challenge",
+          "allowed_types": ["quiz"],
+          "required": true
+        },
+        {
+          "role": "explain_answer",
+          "allowed_types": [
+            "code_output",
+            "concept",
+            "transform"
+          ],
+          "required": true
+        },
+        {
+          "role": "reinforce",
+          "allowed_types": ["concept"],
+          "required": false
+        },
+        {
+          "role": "finish",
+          "allowed_types": ["cta"],
+          "required": true
+        }
+      ]
+    }
+  }
+}
