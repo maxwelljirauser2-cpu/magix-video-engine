@@ -2,7 +2,7 @@
   "series": "Python Made Simple",
   "episode": "002",
   "topic": "Python Lists",
-  "hook": "Stop creating a new variable for every single value. Put them in a list instead.",
+  "hook": "Stop writing dozens of variables. Store entire collections inside a single Python list.",
   "concept_heading": "What is a list?",
   "explanation": "A list holds an ordered sequence of items in a single variable.",
   "visual_value": "[10, 20, 30]",
@@ -20,7 +20,7 @@
     {
       "start": 0,
       "end": 4,
-      "text": "Stop creating a new variable for every single value. Put them in a list instead."
+      "text": "Stop writing dozens of variables. Store entire collections inside a single Python list."
     },
     {
       "start": 4,
