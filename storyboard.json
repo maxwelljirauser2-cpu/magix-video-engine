@@ -1,9 +1,9 @@
 
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "series": "Python Made Simple",
-  "episode": "003",
-  "topic": "Python Dictionaries",
+  "episode": "004",
+  "topic": "Python For Loops",
   "brand": "PowerShell Academy",
   "website": "pylabs.powershellacademy.com",
   "voice": "am_adam",
@@ -12,75 +12,76 @@
     {
       "id": "hook",
       "type": "hook",
-      "title": "Python Dictionaries",
-      "subtitle": "Give your data a name",
-      "narration": "What if you could access your data using a name instead of a number?"
+      "title": "Python For Loops",
+      "subtitle": "Stop repeating yourself",
+      "narration": "Why write the same code again and again, when Python can repeat it for you?"
     },
     {
       "id": "concept",
       "type": "concept",
-      "title": "Keys and Values",
-      "description": "A dictionary stores key-value pairs.",
-      "narration": "Python dictionaries store information as key-value pairs."
+      "title": "What is a loop?",
+      "description": "A for loop processes items one at a time.",
+      "narration": "A for loop allows Python to process each item in a collection."
     },
     {
-      "id": "create_dictionary",
-      "type": "key_value",
-      "variable": "student",
-      "items": [
-        {
-          "key": "name",
-          "value": "Alex"
-        },
-        {
-          "key": "age",
-          "value": 25
-        }
-      ],
+      "id": "collection",
+      "type": "collection",
+      "title": "Our Numbers",
+      "items": [10, 20, 30],
       "code": [
-        "student = {",
-        "    \"name\": \"Alex\",",
-        "    \"age\": 25",
-        "}"
+        "numbers = [10, 20, 30]"
       ],
-      "narration": "Here, name maps to Alex, and age maps to twenty-five."
+      "narration": "Imagine we have a list containing ten, twenty, and thirty."
     },
     {
-      "id": "access_name",
-      "type": "key_access",
-      "variable": "student",
-      "key": "name",
+      "id": "loop",
+      "type": "loop",
+      "title": "One Item at a Time",
+      "variable": "number",
+      "items": [10, 20, 30],
       "code": [
-        "print(student[\"name\"])"
+        "for number in numbers:",
+        "    print(number)"
       ],
-      "output": "Alex",
-      "narration": "To retrieve a value, simply use its key. The name key returns Alex."
+      "narration": "The loop picks up ten first, then twenty, and finally thirty."
     },
     {
-      "id": "access_age",
-      "type": "key_access",
-      "variable": "student",
-      "key": "age",
+      "id": "output",
+      "type": "code_output",
+      "title": "The Result",
       "code": [
-        "print(student[\"age\"])"
+        "for number in numbers:",
+        "    print(number)"
       ],
-      "output": "25",
-      "narration": "And accessing the age key returns twenty-five."
+      "output": "10\n20\n30",
+      "narration": "Python prints each number on a separate line, without repeating the print statement."
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "question": "How many times will this loop run?",
+      "code": [
+        "for i in range(5):",
+        "    print(i)"
+      ],
+      "answer": "5 times",
+      "narration": "Quick quiz. How many times will this loop run? The answer is five times."
     },
     {
       "id": "takeaway",
       "type": "cta",
-      "title": "Keys unlock values.",
+      "title": "Write once. Repeat automatically.",
       "subtitle": "Learn Python by doing.",
-      "narration": "Dictionaries make accessing named data simple. Practice Python at PowerShell Academy."
+      "narration": "Loops help you automate repetitive tasks. Practice Python at PowerShell Academy."
     }
   ],
   "facebook": {
-    "caption": "Learn how Python dictionaries store and retrieve data using keys and values.",
+    "caption": "Stop repeating code! Learn how Python for loops automate repetitive tasks with this simple animated Python tutorial.",
     "hashtags": [
       "#Python",
+      "#PythonForLoops",
       "#LearnPython",
-      "#PythonDictionaries",
+      "#Automation",
       "#Coding",
       "#PowerShellAcademy"
     ]
