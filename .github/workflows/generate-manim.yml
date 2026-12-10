@@ -37,3 +37,20 @@ jobs:
         run: |
           manim --version
           ffmpeg -version
+
+      
+      - name: Render Manim animation
+        run: |
+          manim -qh \
+            --resolution 1080,1920 \
+            --fps 30 \
+            --disable_caching \
+            -o python_lists_v3.mp4 \
+            generate_manim.py PythonLists
+
+      - name: Upload generated video
+        uses: actions/upload-artifact@v4
+        with:
+          name: magix-manim-v3
+          path: media/videos/**/python_lists_v3.mp4
+          if-no-files-found: error    
