@@ -2,9 +2,9 @@
   "series": "Python Made Simple",
   "episode": "002",
   "topic": "Python Lists",
-  "hook": "Stop making separate variables for every single value. Use a list instead.",
+  "hook": "Stop creating a new variable for every single value. Put them in a list instead.",
   "concept_heading": "What is a list?",
-  "explanation": "A list holds an ordered collection of values in a single variable.",
+  "explanation": "A list holds an ordered sequence of items in a single variable.",
   "visual_value": "[10, 20, 30]",
   "visual_label": "numbers",
   "code": [
@@ -12,20 +12,20 @@
     "print(numbers[0])"
   ],
   "output": "10",
-  "code_explanation": "Python lists use zero-based indexing to access specific items.",
-  "takeaway": "Lists store multiple items, and indexing always starts at zero.",
+  "code_explanation": "Python lists use zero-based indexing to target specific elements.",
+  "takeaway": "Lists store multiple values, and index counting always starts at zero.",
   "cta": "Practice this live at pylabs.powershellacademy.com.",
   "website": "pylabs.powershellacademy.com",
   "scenes": [
     {
       "start": 0,
       "end": 4,
-      "text": "Stop making separate variables for every single value. Use a list instead."
+      "text": "Stop creating a new variable for every single value. Put them in a list instead."
     },
     {
       "start": 4,
       "end": 12,
-      "text": "A list holds an ordered collection of values inside a single variable."
+      "text": "A list holds an ordered sequence of items inside a single variable."
     },
     {
       "start": 12,
