@@ -14,47 +14,40 @@
       "id": "scene_hook",
       "type": "hook",
       "title": "What is Python?",
-      "subtitle": "Why infrastructure pros learn it",
-      "narration": "Why do system administrators and database engineers rely on Python every day?"
+      "subtitle": "And why should you learn it?",
+      "narration": "Ever wonder why Python powers everything from web apps to cloud infrastructure?"
     },
     {
       "id": "scene_concept",
       "type": "concept",
-      "title": "Simplicity Meets Power",
-      "description": "Python is a readable, versatile language used for automation, cloud infrastructure, and data processing.",
-      "narration": "Python combines clear syntax with immense power, making infrastructure automation fast and maintainable."
+      "title": "Automate Your Work",
+      "description": "Python is a beginner-friendly programming language designed for readability and speed.",
+      "narration": "Python lets you automate tedious daily tasks and process data with minimal code."
     },
     {
-      "id": "scene_transform",
-      "type": "transform",
-      "title": "Automating Tasks",
-      "before": "Manual Checks",
-      "before_type": "Process",
-      "after": "Python Script",
-      "after_type": "Automation",
-      "operation": "automate()",
-      "code": [
-        "server = \"SQL01\"",
-        "print(f\"Checking {server}\")"
-      ],
-      "narration": "Instead of running manual checks, Python executes your infrastructure tasks in seconds."
+      "id": "scene_variable",
+      "type": "variable",
+      "title": "Simple Syntax",
+      "variable": "message",
+      "value": "Hello Python",
+      "code": ["message = \"Hello Python\""],
+      "narration": "Its clean syntax reads almost like normal English, making it easy to master."
     },
     {
       "id": "scene_cta",
       "type": "cta",
-      "title": "Learn by Doing",
-      "subtitle": "Master Python for IT automation.",
-      "narration": "Start writing your first automation scripts today at PowerShell Academy."
+      "title": "Start Learning Today",
+      "subtitle": "Build your automation skills.",
+      "narration": "Try this example yourself at PowerShell Academy, pylabs.powershellacademy.com."
     }
   ],
   "facebook": {
-    "caption": "Discover why Python is the ultimate tool for system administrators and infrastructure engineers. Learn how automation transforms routine server tasks! Check out pylabs.powershellacademy.com to get started.",
+    "caption": "Discover why Python is the ultimate language for IT automation and system administration. Learn how clean syntax and powerful libraries can simplify your daily tasks. Start practicing today at pylabs.powershellacademy.com!",
     "hashtags": [
       "#Python",
       "#PowerShellAcademy",
-      "#SysAdmin",
       "#Automation",
-      "#DevOps",
+      "#SysAdmin",
       "#Coding"
     ]
   }
