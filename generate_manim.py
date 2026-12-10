@@ -1,7 +1,9 @@
 
 from manim import *
+import json
+import textwrap
 
-# Vertical video configuration
+# Video configuration
 config.pixel_width = 1080
 config.pixel_height = 1920
 config.frame_width = 9
@@ -20,6 +22,15 @@ class PythonLists(Scene):
 
     def construct(self):
 
+        with open("manim_timeline.json", encoding="utf-8") as f:
+            timeline = {
+                item["id"]: item
+                for item in json.load(f)
+            }
+
+        self.subtitle = None
+        self.segment_end = 0
+
         # Minimal branding
         brand = Text(
             "POWERSHELL ACADEMY",
@@ -29,7 +40,81 @@ class PythonLists(Scene):
 
         self.add(brand)
 
-        # 1. Hook
+        # Reserved subtitle area
+        subtitle_panel = RoundedRectangle(
+            width=8.2,
+            height=1.25,
+            corner_radius=0.15,
+            fill_color="#060D19",
+            fill_opacity=0.95,
+            stroke_width=0
+        ).move_to(DOWN * 6.3)
+
+        self.add(subtitle_panel)
+
+        # ---------------------------------
+        # Timing and subtitle helpers
+        # ---------------------------------
+
+        def begin(segment_id):
+
+            segment = timeline[segment_id]
+
+            if self.subtitle is not None:
+                self.remove(self.subtitle)
+
+            remaining = (
+                segment["start"] - self.time
+            )
+
+            if remaining > 1 / 30:
+                self.wait(remaining)
+
+            wrapped = textwrap.fill(
+                segment["text"],
+                width=46
+            )
+
+            self.subtitle = Text(
+                wrapped,
+                font_size=25,
+                line_spacing=1.1,
+                color=WHITE
+            )
+
+            if self.subtitle.width > 7.6:
+                self.subtitle.scale_to_fit_width(7.6)
+
+            if self.subtitle.height > 1:
+                self.subtitle.scale_to_fit_height(1)
+
+            self.subtitle.move_to(
+                subtitle_panel.get_center()
+            )
+
+            self.subtitle.set_z_index(100)
+
+            self.add(self.subtitle)
+
+            self.segment_end = segment["end"]
+
+            return segment["duration"]
+
+        def finish():
+
+            remaining = (
+                self.segment_end - self.time
+            )
+
+            if remaining > 1 / 30:
+                self.wait(remaining)
+
+        # ---------------------------------
+        # 1. Opening hook
+        # ---------------------------------
+
+        duration = begin("hook")
+
         title = Text(
             "Python Lists",
             font_size=76,
@@ -37,8 +122,8 @@ class PythonLists(Scene):
         ).move_to(UP * 4.8)
 
         hook = Text(
-            "Still using separate variables?",
-            font_size=35
+            "Too many variables?",
+            font_size=42
         ).move_to(UP * 3.5)
 
         variables = VGroup(*[
@@ -50,20 +135,35 @@ class PythonLists(Scene):
             ]
         ]).arrange(DOWN, buff=0.6)
 
-        self.play(Write(title))
-        self.play(FadeIn(hook, shift=UP))
+        self.play(
+            Write(title),
+            run_time=duration * 0.25
+        )
+
+        self.play(
+            FadeIn(hook, shift=UP),
+            run_time=duration * 0.15
+        )
 
         self.play(
             LaggedStart(
-                *[FadeIn(v, shift=RIGHT)
-                  for v in variables],
+                *[
+                    FadeIn(v, shift=RIGHT)
+                    for v in variables
+                ],
                 lag_ratio=0.3
-            )
+            ),
+            run_time=duration * 0.45
         )
 
-        self.wait(1)
+        finish()
 
-        # 2. Transform variables into a list
+        # ---------------------------------
+        # 2. Transform variables into list
+        # ---------------------------------
+
+        duration = begin("transform")
+
         better = Text(
             "Use a list instead!",
             font_size=42,
@@ -77,14 +177,24 @@ class PythonLists(Scene):
             color=GREEN
         ).move_to(UP * 1.5)
 
+        self.wait(duration * 0.30)
+
         self.play(
             ReplacementTransform(hook, better),
             ReplacementTransform(
                 variables, list_code
-            )
+            ),
+            run_time=duration * 0.55
         )
 
+        finish()
+
+        # ---------------------------------
         # 3. Visualize list elements
+        # ---------------------------------
+
+        duration = begin("elements")
+
         boxes = VGroup()
         values = VGroup()
 
@@ -118,15 +228,23 @@ class PythonLists(Scene):
 
         self.play(
             LaggedStart(
-                *[GrowFromCenter(cell)
-                  for cell in cells],
+                *[
+                    GrowFromCenter(cell)
+                    for cell in cells
+                ],
                 lag_ratio=0.25
-            )
+            ),
+            run_time=duration * 0.75
         )
 
-        self.wait(0.8)
+        finish()
 
+        # ---------------------------------
         # 4. Explain indexing
+        # ---------------------------------
+
+        duration = begin("indices")
+
         indices = VGroup()
 
         for i, cell in enumerate(cells):
@@ -147,16 +265,29 @@ class PythonLists(Scene):
 
         self.play(
             LaggedStart(
-                *[FadeIn(label, shift=DOWN)
-                  for label in indices],
+                *[
+                    FadeIn(label, shift=DOWN)
+                    for label in indices
+                ],
                 lag_ratio=0.3
             ),
-            Write(explanation)
+            run_time=duration * 0.40
         )
 
-        self.wait(1)
+        self.play(
+            Write(explanation),
+            Indicate(indices[0], color=YELLOW),
+            run_time=duration * 0.40
+        )
 
+        finish()
+
+        # ---------------------------------
         # 5. Access the first element
+        # ---------------------------------
+
+        duration = begin("access_first")
+
         access_code = Text(
             "print(numbers[0])",
             font="DejaVu Sans Mono",
@@ -168,7 +299,8 @@ class PythonLists(Scene):
                 list_code, access_code
             ),
             FadeOut(better),
-            FadeOut(explanation)
+            FadeOut(explanation),
+            run_time=duration * 0.40
         )
 
         arrow = Arrow(
@@ -183,10 +315,18 @@ class PythonLists(Scene):
             boxes[0].animate.set_fill(
                 "#164E63", opacity=1
             ).set_stroke(YELLOW, width=5),
-            Indicate(indices[0], color=YELLOW)
+            Indicate(indices[0], color=YELLOW),
+            run_time=duration * 0.45
         )
 
-        # 6. Animated output
+        finish()
+
+        # ---------------------------------
+        # 6. Animate first output
+        # ---------------------------------
+
+        duration = begin("output_first")
+
         terminal = RoundedRectangle(
             width=7.2,
             height=2.1,
@@ -214,19 +354,27 @@ class PythonLists(Scene):
 
         self.play(
             FadeIn(terminal),
-            FadeIn(terminal_label)
+            FadeIn(terminal_label),
+            run_time=duration * 0.35
         )
+
+        self.wait(duration * 0.15)
 
         self.play(
             TransformFromCopy(
                 values[0], result
             ),
-            run_time=1.2
+            run_time=duration * 0.40
         )
 
-        self.wait(1)
+        finish()
 
+        # ---------------------------------
         # 7. Access the second element
+        # ---------------------------------
+
+        duration = begin("access_second")
+
         next_code = Text(
             "print(numbers[1])",
             font="DejaVu Sans Mono",
@@ -252,31 +400,53 @@ class PythonLists(Scene):
             ).set_stroke(CYAN, width=2),
             boxes[1].animate.set_fill(
                 "#164E63", opacity=1
-            ).set_stroke(YELLOW, width=5)
+            ).set_stroke(YELLOW, width=5),
+            FadeOut(result),
+            run_time=duration * 0.70
         )
+
+        finish()
+
+        # ---------------------------------
+        # 8. Animate second output
+        # ---------------------------------
+
+        duration = begin("output_second")
 
         next_result = Text(
             "20",
             font_size=68,
             color=GREEN
-        ).move_to(result)
-
-        self.play(
-            FadeOut(result),
-            TransformFromCopy(
-                values[1], next_result
-            )
+        ).move_to(
+            terminal.get_center() + DOWN * 0.2
         )
 
-        self.wait(1.5)
+        self.wait(duration * 0.25)
 
-        # 8. Closing CTA
+        self.play(
+            TransformFromCopy(
+                values[1], next_result
+            ),
+            run_time=duration * 0.55
+        )
+
+        finish()
+
+        # ---------------------------------
+        # 9. Closing CTA
+        # ---------------------------------
+
+        duration = begin("takeaway")
+
         self.play(
             *[
                 FadeOut(mob)
                 for mob in list(self.mobjects)
                 if mob is not brand
-            ]
+                and mob is not subtitle_panel
+                and mob is not self.subtitle
+            ],
+            run_time=duration * 0.15
         )
 
         takeaway = Text(
@@ -297,8 +467,19 @@ class PythonLists(Scene):
             color=CYAN
         ).move_to(DOWN * 1.5)
 
-        self.play(Write(takeaway))
-        self.play(FadeIn(cta, shift=UP))
-        self.play(FadeIn(website))
+        self.play(
+            Write(takeaway),
+            run_time=duration * 0.35
+        )
 
-        self.wait(2)
+        self.play(
+            FadeIn(cta, shift=UP),
+            run_time=duration * 0.20
+        )
+
+        self.play(
+            FadeIn(website),
+            run_time=duration * 0.15
+        )
+
+        finish()
