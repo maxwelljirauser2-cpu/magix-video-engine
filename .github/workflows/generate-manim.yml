@@ -50,12 +50,45 @@ jobs:
         run: |
           cat manim_timeline.json
 
-      - name: Upload narration prototype
+      - name: Render synchronized animation
+        run: |
+          manim -qh \
+            --resolution 1080,1920 \
+            --fps 30 \
+            --disable_caching \
+            -o python_lists_v31.mp4 \
+            generate_manim.py PythonLists
+
+      - name: Combine video and narration
+        run: |
+          VIDEO=$(find media/videos \
+            -name "python_lists_v31.mp4" \
+            -type f | head -n 1)
+
+          test -n "$VIDEO"
+
+          ffmpeg -y \
+            -i "$VIDEO" \
+            -i manim_narration.wav \
+            -map 0:v:0 \
+            -map 1:a:0 \
+            -c:v libx264 \
+            -preset fast \
+            -crf 20 \
+            -pix_fmt yuv420p \
+            -vf "tpad=stop_mode=clone:stop_duration=1" \
+            -c:a aac \
+            -b:a 192k \
+            -movflags +faststart \
+            -shortest \
+            python_lesson_manim_final.mp4
+
+      - name: Upload final video
         uses: actions/upload-artifact@v4
         with:
-          name: magix-manim-narration
+          name: magix-manim-v31
           path: |
-            manim_narration.wav
+            python_lesson_manim_final.mp4
             manim_timeline.json
-            manim_audio/
+            manim_narration.wav
           if-no-files-found: error
