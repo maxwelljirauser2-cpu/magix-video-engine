@@ -21,6 +21,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Validate storyboard
+        run: |
+          python3 validate_storyboard.py
+
       - name: Set up Python
         id: python
         uses: actions/setup-python@v5
