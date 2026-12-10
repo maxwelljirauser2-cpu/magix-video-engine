@@ -1,0 +1,76 @@
+
+name: Publish Facebook Reel - Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Successful video generation Run ID"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: facebook-publishing-test
+  cancel-in-progress: false
+
+jobs:
+  publish-facebook:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download generated video artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: magix-v4-final
+          path: publish_input
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.run_id }}
+
+      - name: Prepare publishing files
+        run: |
+          cp publish_input/magix_v4_final.mp4 .
+          cp publish_input/storyboard.json .
+
+          echo "Files ready for publishing:"
+          ls -lh magix_v4_final.mp4 storyboard.json
+
+      - name: Display post metadata
+        run: |
+          python3 <<'PY'
+          import json
+
+          with open("storyboard.json") as f:
+              data = json.load(f)
+
+          print("Queue ID:", data["queue_id"])
+          print("Topic:", data["topic"])
+          print("Caption:", data["facebook"]["caption"])
+          print("Hashtags:", " ".join(
+              data["facebook"]["hashtags"]
+          ))
+          PY
+
+      - name: Publish Facebook Reel
+        env:
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          FACEBOOK_API_VERSION: "v24.0"
+        run: |
+          python3 publish_facebook.py
+
+      - name: Save publishing result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: facebook-publish-result
+          path: facebook_publish_result.json
+          retention-days: 30
+          if-no-files-found: warn
