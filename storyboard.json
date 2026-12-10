@@ -1,4 +1,3 @@
-
 {
   "schema_version": "1.2",
   "queue_id": "PY001",
@@ -12,53 +11,51 @@
   "speed": 0.95,
   "scenes": [
     {
-      "id": "hook",
+      "id": "scene_hook",
       "type": "hook",
-      "title": "Why Learn Python?",
-      "subtitle": "Small code. Big possibilities.",
-      "narration": "What if a few lines of code could automate tasks that normally take you hours?"
+      "title": "What is Python?",
+      "subtitle": "Why infrastructure pros learn it",
+      "narration": "Why do system administrators and database engineers rely on Python every day?"
     },
     {
-      "id": "concept",
+      "id": "scene_concept",
       "type": "concept",
-      "title": "Meet Python",
-      "description": "A readable programming language for automation, data and AI.",
-      "narration": "Python is a programming language designed to be readable. Engineers use it for automation, data analysis and artificial intelligence."
+      "title": "Simplicity Meets Power",
+      "description": "Python is a readable, versatile language used for automation, cloud infrastructure, and data processing.",
+      "narration": "Python combines clear syntax with immense power, making infrastructure automation fast and maintainable."
     },
     {
-      "id": "demonstration",
-      "type": "code_output",
-      "title": "Your First Example",
+      "id": "scene_transform",
+      "type": "transform",
+      "title": "Automating Tasks",
+      "before": "Manual Checks",
+      "before_type": "Process",
+      "after": "Python Script",
+      "after_type": "Automation",
+      "operation": "automate()",
       "code": [
-        "print(\"Hello, Python!\")"
+        "server = \"SQL01\"",
+        "print(f\"Checking {server}\")"
       ],
-      "output": "Hello, Python!",
-      "narration": "With just one line, Python can display a message. This is a simple example of how readable Python code can be."
+      "narration": "Instead of running manual checks, Python executes your infrastructure tasks in seconds."
     },
     {
-      "id": "reinforce",
-      "type": "concept",
-      "title": "What Can You Build?",
-      "description": "Automation scripts, monitoring tools and AI applications.",
-      "narration": "As you learn more, you can build tools that monitor servers, process information and automate repetitive tasks."
-    },
-    {
-      "id": "takeaway",
+      "id": "scene_cta",
       "type": "cta",
-      "title": "Start Your Python Journey",
-      "subtitle": "Learn Python by doing.",
-      "narration": "Start small and build your skills with PowerShell Academy."
+      "title": "Learn by Doing",
+      "subtitle": "Master Python for IT automation.",
+      "narration": "Start writing your first automation scripts today at PowerShell Academy."
     }
   ],
   "facebook": {
-    "caption": "Why should IT professionals learn Python? Discover how a simple programming language can open the door to automation, infrastructure engineering and AI. Start learning at pylabs.powershellacademy.com",
+    "caption": "Discover why Python is the ultimate tool for system administrators and infrastructure engineers. Learn how automation transforms routine server tasks! Check out pylabs.powershellacademy.com to get started.",
     "hashtags": [
       "#Python",
-      "#LearnPython",
-      "#PythonForBeginners",
+      "#PowerShellAcademy",
+      "#SysAdmin",
       "#Automation",
-      "#Infrastructure",
-      "#PowerShellAcademy"
+      "#DevOps",
+      "#Coding"
     ]
   }
 }
