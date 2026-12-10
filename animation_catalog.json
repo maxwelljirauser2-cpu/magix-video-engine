@@ -1,0 +1,299 @@
+
+{
+  "schema_version": "1.2",
+  "common_required_fields": [
+    "id",
+    "type",
+    "narration"
+  ],
+  "components": {
+    "hook": {
+      "description": "Opening title and attention-grabbing subtitle.",
+      "required": ["title"],
+      "optional": ["subtitle"],
+      "example": {
+        "id": "hook",
+        "type": "hook",
+        "title": "Python Variables",
+        "subtitle": "Give your data a name",
+        "narration": "How does Python remember information?"
+      }
+    },
+    "concept": {
+      "description": "Explain a concept using a heading and short description.",
+      "required": ["title", "description"],
+      "example": {
+        "id": "concept",
+        "type": "concept",
+        "title": "What is a variable?",
+        "description": "A variable is a name associated with a value.",
+        "narration": "A variable gives us a name we can use to access a value."
+      }
+    },
+    "variable": {
+      "description": "Display a variable name and its associated value.",
+      "required": ["variable", "value", "code"],
+      "optional": ["title"],
+      "example": {
+        "id": "variable",
+        "type": "variable",
+        "title": "Store a Value",
+        "variable": "cpu",
+        "value": 92,
+        "code": ["cpu = 92"],
+        "narration": "The variable CPU now refers to the value ninety-two."
+      }
+    },
+    "collection": {
+      "description": "Display a sequence of values with zero-based indexes.",
+      "required": ["items", "code"],
+      "optional": ["title"],
+      "constraints": [
+        "Items must contain between 1 and 5 values.",
+        "Use ordered collections such as lists or tuples."
+      ],
+      "example": {
+        "id": "collection",
+        "type": "collection",
+        "title": "Python Lists",
+        "items": [10, 20, 30],
+        "code": ["numbers = [10, 20, 30]"],
+        "narration": "A list stores multiple values in a sequence."
+      }
+    },
+    "index_access": {
+      "description": "Highlight a collection index and copy its value to the terminal.",
+      "required": ["index", "code", "output"],
+      "constraints": [
+        "Must follow collection or index_access.",
+        "Index must be a non-negative integer within the collection.",
+        "Output must match the selected value."
+      ],
+      "example": {
+        "id": "access_first",
+        "type": "index_access",
+        "index": 0,
+        "code": ["print(numbers[0])"],
+        "output": "10",
+        "narration": "Index zero retrieves the first value, which is ten."
+      }
+    },
+    "key_value": {
+      "description": "Visualize dictionary keys and their associated values.",
+      "required": ["items", "code"],
+      "optional": ["variable"],
+      "constraints": [
+        "Each item must contain key and value.",
+        "Use unique string keys.",
+        "Use between 1 and 4 items."
+      ],
+      "example": {
+        "id": "dictionary",
+        "type": "key_value",
+        "variable": "server",
+        "items": [
+          {"key": "name", "value": "SQL01"},
+          {"key": "cpu", "value": 92}
+        ],
+        "code": [
+          "server = {",
+          "    \"name\": \"SQL01\",",
+          "    \"cpu\": 92",
+          "}"
+        ],
+        "narration": "A dictionary associates each key with a value."
+      }
+    },
+    "key_access": {
+      "description": "Highlight a dictionary key and retrieve its value.",
+      "required": ["key", "code", "output"],
+      "optional": ["variable"],
+      "constraints": [
+        "Must follow key_value or key_access.",
+        "The key must exist in the displayed dictionary.",
+        "Output must match the selected value."
+      ],
+      "example": {
+        "id": "get_cpu",
+        "type": "key_access",
+        "variable": "server",
+        "key": "cpu",
+        "code": ["print(server[\"cpu\"])"],
+        "output": "92",
+        "narration": "Accessing the CPU key returns ninety-two."
+      }
+    },
+    "code_output": {
+      "description": "Display Python code followed by its expected terminal output.",
+      "required": ["code", "output"],
+      "optional": ["title"],
+      "example": {
+        "id": "output",
+        "type": "code_output",
+        "title": "Run the Code",
+        "code": ["print(10 + 20)"],
+        "output": "30",
+        "narration": "Python adds the two numbers and prints thirty."
+      }
+    },
+    "loop": {
+      "description": "Highlight collection items sequentially during iteration.",
+      "required": ["items", "code"],
+      "optional": ["title", "variable"],
+      "constraints": [
+        "Items must contain between 1 and 5 values.",
+        "The items must match the iteration sequence."
+      ],
+      "example": {
+        "id": "loop",
+        "type": "loop",
+        "title": "Process Each Item",
+        "variable": "number",
+        "items": [10, 20, 30],
+        "code": [
+          "for number in [10, 20, 30]:",
+          "    print(number)"
+        ],
+        "narration": "The loop processes ten, twenty and thirty in sequence."
+      }
+    },
+    "quiz": {
+      "description": "Display a question and code, then reveal the answer.",
+      "required": ["question", "code", "answer"],
+      "example": {
+        "id": "quiz",
+        "type": "quiz",
+        "question": "What will Python print?",
+        "code": ["print(5 * 3)"],
+        "answer": "15",
+        "narration": "Quick quiz. What is five multiplied by three? The answer is fifteen."
+      }
+    },
+    "condition": {
+      "description": "Show a decision with true and false branches.",
+      "required": [
+        "condition",
+        "result",
+        "true_output",
+        "false_output",
+        "code"
+      ],
+      "optional": ["title"],
+      "constraints": [
+        "Result must be a JSON boolean.",
+        "The selected branch must match the condition."
+      ],
+      "example": {
+        "id": "condition",
+        "type": "condition",
+        "title": "Check CPU Usage",
+        "condition": "92 > 80",
+        "result": true,
+        "true_output": "ALERT",
+        "false_output": "NORMAL",
+        "code": [
+          "if cpu > 80:",
+          "    print(\"ALERT\")",
+          "else:",
+          "    print(\"NORMAL\")"
+        ],
+        "narration": "Ninety-two exceeds eighty, so Python selects the alert branch."
+      }
+    },
+    "function": {
+      "description": "Visualize input, function processing and return value.",
+      "required": [
+        "input",
+        "process",
+        "output",
+        "code"
+      ],
+      "optional": ["title"],
+      "example": {
+        "id": "function",
+        "type": "function",
+        "title": "Reusable Logic",
+        "input": "5",
+        "process": "double(5)",
+        "output": "10",
+        "code": [
+          "def double(x):",
+          "    return x * 2"
+        ],
+        "narration": "The function receives five, doubles it and returns ten."
+      }
+    },
+    "transform": {
+      "description": "Animate a value changing into another value or data type.",
+      "required": [
+        "before",
+        "before_type",
+        "after",
+        "after_type",
+        "operation",
+        "code"
+      ],
+      "optional": ["title"],
+      "example": {
+        "id": "transform",
+        "type": "transform",
+        "title": "Type Conversion",
+        "before": "\"92\"",
+        "before_type": "String",
+        "after": "92",
+        "after_type": "Integer",
+        "operation": "int(cpu)",
+        "code": [
+          "cpu = \"92\"",
+          "cpu = int(cpu)"
+        ],
+        "narration": "The integer function converts text into a whole number."
+      }
+    },
+    "comparison": {
+      "description": "Display two comparison cards side by side.",
+      "required": ["title", "left", "right"],
+      "optional": ["takeaway"],
+      "constraints": [
+        "Left and right must contain title and points.",
+        "Use no more than 3 short points per side.",
+        "For four-way comparisons, use two comparison scenes."
+      ],
+      "example": {
+        "id": "comparison",
+        "type": "comparison",
+        "title": "List vs Tuple",
+        "left": {
+          "title": "List",
+          "points": [
+            "Mutable",
+            "Square brackets",
+            "Can add items"
+          ]
+        },
+        "right": {
+          "title": "Tuple",
+          "points": [
+            "Immutable",
+            "Often uses parentheses",
+            "Fixed sequence"
+          ]
+        },
+        "takeaway": "Choose based on your needs.",
+        "narration": "Lists can be modified, while tuples are immutable sequences."
+      }
+    },
+    "cta": {
+      "description": "Close with a takeaway and PowerShell Academy branding.",
+      "required": ["title"],
+      "optional": ["subtitle"],
+      "example": {
+        "id": "takeaway",
+        "type": "cta",
+        "title": "Learn by Doing",
+        "subtitle": "Practice Python today.",
+        "narration": "Try this example yourself at PowerShell Academy."
+      }
+    }
+  }
+}
