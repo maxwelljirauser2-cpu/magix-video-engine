@@ -16,13 +16,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
 
-      # NEW: Cache dependencies and AI models
       - name: Cache dependencies and AI models
         uses: actions/cache@v4
         with:
@@ -31,20 +25,6 @@ jobs:
             ~/.cache/huggingface
             ~/.cache/torch
           key: magix-v4-${{ runner.os }}-py311-v1
-
-      - name: Install system dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            ffmpeg \
-            libcairo2-dev \
-            libpango1.0-dev \
-            pkg-config \
-            python3-dev \
-            fonts-dejavu-core \
-            fonts-dejavu-mono \
-            espeak-ng \
-            libsndfile1
 
       - name: Install system dependencies
         run: |
@@ -79,12 +59,46 @@ jobs:
         run: |
           cat v4_timeline.json
 
-      - name: Upload V4 artifacts
+      - name: Render dynamic animation
+        run: |
+          manim -qh \
+            --resolution 1080,1920 \
+            --fps 30 \
+            --disable_caching \
+            -o magix_v4.mp4 \
+            generate_video_v4.py MagixV4
+
+      - name: Combine animation and narration
+        run: |
+          VIDEO=$(find media/videos \
+            -name "magix_v4.mp4" \
+            -type f | head -n 1)
+
+          test -n "$VIDEO"
+
+          ffmpeg -y \
+            -i "$VIDEO" \
+            -i v4_narration.wav \
+            -map 0:v:0 \
+            -map 1:a:0 \
+            -c:v libx264 \
+            -preset fast \
+            -crf 20 \
+            -pix_fmt yuv420p \
+            -vf "tpad=stop_mode=clone:stop_duration=1" \
+            -c:a aac \
+            -b:a 192k \
+            -movflags +faststart \
+            -shortest \
+            magix_v4_final.mp4
+
+      - name: Upload final video
         uses: actions/upload-artifact@v4
         with:
-          name: magix-v4-narration
+          name: magix-v4-final
           path: |
-            v4_narration.wav
+            magix_v4_final.mp4
+            storyboard.json
             v4_timeline.json
-            v4_audio/
+            v4_narration.wav
           if-no-files-found: error
