@@ -271,3 +271,20 @@ jobs:
           compression-level: 0
           retention-days: 7
           if-no-files-found: error
+
+      - name: Publish Facebook Reel
+        env:
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          FACEBOOK_API_VERSION: "v24.0"
+        run: |
+          python publish_facebook.py
+
+      - name: Save Facebook publishing result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: facebook-publish-result
+          path: facebook_publish_result.json
+          retention-days: 30
+          if-no-files-found: ignore
