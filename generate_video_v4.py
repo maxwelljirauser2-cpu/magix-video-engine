@@ -6,7 +6,7 @@ import json
 import textwrap
 
 # ==========================================
-# MAGIX VIDEO ENGINE V4.1
+# MAGIX VIDEO ENGINE V4.2
 # ==========================================
 
 config.pixel_width = 1080
@@ -35,10 +35,17 @@ class MagixV4(AnimationComponents, Scene):
 
     def construct(self):
 
-        with open("storyboard.json", encoding="utf-8") as f:
+        with open(
+            "storyboard.json",
+            encoding="utf-8"
+        ) as f:
             self.storyboard = json.load(f)
 
-        with open("v4_timeline.json", encoding="utf-8") as f:
+        with open(
+            "v4_timeline.json",
+            encoding="utf-8"
+        ) as f:
+
             self.timeline = {
                 item["id"]: item
                 for item in json.load(f)
@@ -50,43 +57,68 @@ class MagixV4(AnimationComponents, Scene):
         self.create_layout()
 
         handlers = {
-            # Original V4 components
+
+            # V4
             "hook": self.render_hook,
             "concept": self.render_concept,
             "key_value": self.render_key_value,
             "key_access": self.render_key_access,
             "cta": self.render_cta,
 
-            # V4.1 extended components
+            # V4.1
             "variable": self.render_variable,
             "collection": self.render_collection,
             "index_access": self.render_index_access,
             "code_output": self.render_code_output,
             "loop": self.render_loop,
-            "quiz": self.render_quiz
+            "quiz": self.render_quiz,
+
+            # V4.2
+            "condition": self.render_condition,
+            "function": self.render_function,
+            "transform": self.render_transform,
+            "comparison": self.render_comparison
         }
 
-        # Validate before rendering
-        for scene in self.storyboard["scenes"]:
+        scenes = self.storyboard["scenes"]
+
+        if not scenes:
+            raise ValueError("Storyboard is empty")
+
+        ids = [scene["id"] for scene in scenes]
+
+        if len(ids) != len(set(ids)):
+            raise ValueError("Duplicate scene IDs")
+
+        for scene in scenes:
 
             if scene["type"] not in handlers:
+
                 raise ValueError(
-                    f"Unsupported scene type: {scene['type']}"
+                    f"Unsupported scene type: "
+                    f"{scene['type']}"
                 )
 
             if scene["id"] not in self.timeline:
+
                 raise ValueError(
                     f"Missing timeline: {scene['id']}"
                 )
 
-        # Render each scene
-        for scene in self.storyboard["scenes"]:
+        print("=" * 50)
+        print("MAGIX VIDEO ENGINE V4.2")
+        print(f"Topic: {self.storyboard['topic']}")
+        print(f"Scenes: {len(scenes)}")
+        print(f"Components: {len(handlers)}")
+        print("=" * 50)
+
+        for scene in scenes:
 
             scene_type = scene["type"]
             timing = self.timeline[scene["id"]]
 
             print(
-                f"Rendering: {scene['id']} "
+                f"Rendering {scene['id']} "
                 f"({scene_type})"
             )
 
@@ -96,11 +128,17 @@ class MagixV4(AnimationComponents, Scene):
 
             duration = timing["duration"]
 
-            handlers[scene_type](scene, duration)
+            handlers[scene_type](
+                scene,
+                duration
+            )
 
-            self.wait_until(timing["speech_end"])
+            self.wait_until(
+                timing["speech_end"]
+            )
 
             if self.subtitle is not None:
+
                 self.remove(self.subtitle)
                 self.subtitle = None
 
@@ -109,12 +147,13 @@ class MagixV4(AnimationComponents, Scene):
             drift = self.time - timing["end"]
 
             if drift > 0.10:
+
                 print(
-                    f"WARNING: Scene timing drift "
+                    f"WARNING: Timing drift "
                     f"{drift:.3f}s"
                 )
 
-        print("Magix V4.1 rendering completed.")
+        print("Magix V4.2 rendering completed.")
 
     # ==========================================
     # STATE MANAGEMENT
@@ -122,34 +161,37 @@ class MagixV4(AnimationComponents, Scene):
 
     def reset_state(self):
 
-        # Dictionary state
         self.dictionary = {}
         self.rows = {}
         self.active_key = None
         self.dictionary_variable = None
 
-        # Collection state
         self.collection_cells = []
         self.collection_values = []
         self.collection_indices = []
+        self.collection_items = []
         self.active_index = None
 
-        # Shared components
         self.code_panel = None
         self.output_panel = None
 
     def clear_content(self, duration=0.3):
 
         objects = [
-            mob for mob in list(self.mobjects)
+            mob
+            for mob in list(self.mobjects)
             if mob is not self.brand
             and mob is not self.subtitle_panel
             and mob is not self.subtitle
         ]
 
         if objects:
+
             self.play(
-                *[FadeOut(mob) for mob in objects],
+                *[
+                    FadeOut(mob)
+                    for mob in objects
+                ],
                 run_time=max(
                     duration,
                     1 / config.frame_rate
@@ -203,8 +245,13 @@ class MagixV4(AnimationComponents, Scene):
         bold=False
     ):
 
+        value = str(value)
+
+        if not value.strip():
+            value = "\u00a0"
+
         obj = Text(
-            str(value),
+            value,
             font=MONO if mono else FONT,
             font_size=size,
             color=color,
@@ -226,6 +273,7 @@ class MagixV4(AnimationComponents, Scene):
         remaining = target - self.time
 
         if remaining >= 1 / config.frame_rate:
+
             self.wait(remaining)
 
     # ==========================================
@@ -250,7 +298,10 @@ class MagixV4(AnimationComponents, Scene):
         )
 
         if self.subtitle.height > 0.95:
-            self.subtitle.scale_to_fit_height(0.95)
+
+            self.subtitle.scale_to_fit_height(
+                0.95
+            )
 
         self.subtitle.move_to(
             self.subtitle_panel.get_center()
@@ -261,7 +312,7 @@ class MagixV4(AnimationComponents, Scene):
         self.add(self.subtitle)
 
     # ==========================================
-    # REUSABLE CODE EDITOR
+    # CODE EDITOR
     # ==========================================
 
     def create_code_panel(self, code, position):
@@ -273,11 +324,9 @@ class MagixV4(AnimationComponents, Scene):
             code = [" "]
 
         code_text = "\n".join(
-            str(line) for line in code
+            str(line)
+            for line in code
         ).expandtabs(4)
-
-        if not code_text.strip():
-            code_text = " "
 
         lines = self.make_text(
             code_text,
@@ -288,6 +337,7 @@ class MagixV4(AnimationComponents, Scene):
         )
 
         if lines.height > 1.7:
+
             lines.scale_to_fit_height(1.7)
 
         height = max(
@@ -332,16 +382,13 @@ class MagixV4(AnimationComponents, Scene):
         ).move_to(position)
 
     # ==========================================
-    # REUSABLE TERMINAL
-    # Supports multiline output
+    # TERMINAL OUTPUT
     # ==========================================
 
     def create_terminal(self, output):
 
-        output = str(output)
-
         value = self.make_text(
-            output,
+            str(output),
             48,
             GREEN,
             max_width=6.8,
@@ -349,6 +396,7 @@ class MagixV4(AnimationComponents, Scene):
         )
 
         if value.height > 1.65:
+
             value.scale_to_fit_height(1.65)
 
         terminal_height = max(
@@ -380,16 +428,14 @@ class MagixV4(AnimationComponents, Scene):
             + DOWN * 0.18
         )
 
-        panel = VGroup(
+        return VGroup(
             background,
             label,
             value
         ).move_to(DOWN * 4)
 
-        return panel
-
     # ==========================================
-    # COMPONENT 1: HOOK
+    # HOOK
     # ==========================================
 
     def render_hook(self, scene, duration):
@@ -431,12 +477,15 @@ class MagixV4(AnimationComponents, Scene):
         )
 
         self.play(
-            Indicate(subtitle, color=YELLOW),
+            Indicate(
+                subtitle,
+                color=YELLOW
+            ),
             run_time=duration * 0.20
         )
 
     # ==========================================
-    # COMPONENT 2: CONCEPT
+    # CONCEPT
     # ==========================================
 
     def render_concept(self, scene, duration):
@@ -469,7 +518,7 @@ class MagixV4(AnimationComponents, Scene):
         )
 
     # ==========================================
-    # COMPONENT 3: KEY-VALUE MAPPING
+    # KEY VALUE MAPPING
     # ==========================================
 
     def render_key_value(self, scene, duration):
@@ -487,6 +536,7 @@ class MagixV4(AnimationComponents, Scene):
         }
 
         if not self.dictionary:
+
             raise ValueError(
                 "Dictionary must contain items"
             )
@@ -585,6 +635,7 @@ class MagixV4(AnimationComponents, Scene):
         ).move_to(DOWN * 0.5)
 
         if rows.height > 3.6:
+
             rows.scale_to_fit_height(3.6)
 
         self.play(
@@ -599,7 +650,7 @@ class MagixV4(AnimationComponents, Scene):
         )
 
     # ==========================================
-    # COMPONENT 4: DICTIONARY KEY ACCESS
+    # DICTIONARY KEY ACCESS
     # ==========================================
 
     def render_key_access(self, scene, duration):
@@ -607,6 +658,7 @@ class MagixV4(AnimationComponents, Scene):
         key = str(scene["key"])
 
         if key not in self.rows:
+
             raise ValueError(
                 f"Key not found: {key}"
             )
@@ -623,6 +675,7 @@ class MagixV4(AnimationComponents, Scene):
         if str(self.dictionary[key]) != str(
             scene["output"]
         ):
+
             raise ValueError(
                 f"Incorrect dictionary output: {key}"
             )
@@ -644,7 +697,10 @@ class MagixV4(AnimationComponents, Scene):
             )
 
         else:
-            animations.append(FadeIn(new_code))
+
+            animations.append(
+                FadeIn(new_code)
+            )
 
         if self.output_panel is not None:
 
@@ -656,7 +712,9 @@ class MagixV4(AnimationComponents, Scene):
 
         if self.active_key is not None:
 
-            previous = self.rows[self.active_key]
+            previous = self.rows[
+                self.active_key
+            ]
 
             animations.append(
                 previous["key_box"].animate
@@ -680,20 +738,24 @@ class MagixV4(AnimationComponents, Scene):
         self.play(
             selected["key_box"].animate
             .set_stroke(YELLOW, width=6),
+
             Indicate(
                 selected["key_text"],
                 color=YELLOW
             ),
+
             run_time=duration * 0.20
         )
 
         self.play(
             selected["value_box"].animate
             .set_stroke(YELLOW, width=6),
+
             Indicate(
                 selected["arrow"],
                 color=YELLOW
             ),
+
             run_time=duration * 0.20
         )
 
@@ -730,7 +792,7 @@ class MagixV4(AnimationComponents, Scene):
         self.active_key = key
 
     # ==========================================
-    # COMPONENT 5: CALL TO ACTION
+    # CALL TO ACTION
     # ==========================================
 
     def render_cta(self, scene, duration):
