@@ -1,9 +1,9 @@
 
 {
-  "schema_version": "1.1",
-  "series": "Python Made Simple",
-  "episode": "004",
-  "topic": "Python For Loops",
+  "schema_version": "1.2",
+  "series": "Python for Infrastructure Engineers",
+  "episode": "005",
+  "topic": "Build a CPU Alert with Python",
   "brand": "PowerShell Academy",
   "website": "pylabs.powershellacademy.com",
   "voice": "am_adam",
@@ -12,77 +12,96 @@
     {
       "id": "hook",
       "type": "hook",
-      "title": "Python For Loops",
-      "subtitle": "Stop repeating yourself",
-      "narration": "Why write the same code again and again, when Python can repeat it for you?"
+      "title": "Automate CPU Alerts",
+      "subtitle": "Python for Infrastructure Engineers",
+      "narration": "What if Python could automatically tell you when your server CPU is too high?"
     },
     {
-      "id": "concept",
-      "type": "concept",
-      "title": "What is a loop?",
-      "description": "A for loop processes items one at a time.",
-      "narration": "A for loop allows Python to process each item in a collection."
-    },
-    {
-      "id": "collection",
-      "type": "collection",
-      "title": "Our Numbers",
-      "items": [10, 20, 30],
+      "id": "transform",
+      "type": "transform",
+      "title": "Convert Monitoring Data",
+      "before": "\"92\"",
+      "before_type": "String",
+      "after": "92",
+      "after_type": "Integer",
+      "operation": "int(cpu)",
       "code": [
-        "numbers = [10, 20, 30]"
+        "cpu = \"92\"",
+        "cpu = int(cpu)"
       ],
-      "narration": "Imagine we have a list containing ten, twenty, and thirty."
+      "narration": "Imagine our monitoring system returns CPU utilization as text. We convert it into an integer so Python can compare it numerically."
     },
     {
-      "id": "loop",
-      "type": "loop",
-      "title": "One Item at a Time",
-      "variable": "number",
-      "items": [10, 20, 30],
+      "id": "condition",
+      "type": "condition",
+      "title": "Check the Threshold",
+      "condition": "92 > 80",
+      "result": true,
+      "true_output": "ALERT",
+      "false_output": "NORMAL",
       "code": [
-        "for number in numbers:",
-        "    print(number)"
+        "if cpu > 80:",
+        "    print(\"ALERT\")",
+        "else:",
+        "    print(\"NORMAL\")"
       ],
-      "narration": "The loop picks up ten first, then twenty, and finally thirty."
+      "narration": "Next, Python checks whether CPU utilization exceeds eighty percent. Since ninety-two is greater than eighty, the alert branch is selected."
     },
     {
-      "id": "output",
-      "type": "code_output",
-      "title": "The Result",
+      "id": "function",
+      "type": "function",
+      "title": "Make It Reusable",
+      "input": "cpu = 92",
+      "process": "check_cpu(92)",
+      "output": "ALERT",
       "code": [
-        "for number in numbers:",
-        "    print(number)"
+        "def check_cpu(cpu):",
+        "    if cpu > 80:",
+        "        return \"ALERT\"",
+        "    return \"NORMAL\""
       ],
-      "output": "10\n20\n30",
-      "narration": "Python prints each number on a separate line, without repeating the print statement."
+      "narration": "Instead of repeating this logic, wrap it inside a function. Pass the CPU value into the function, and it returns the server status."
     },
     {
-      "id": "quiz",
-      "type": "quiz",
-      "question": "How many times will this loop run?",
-      "code": [
-        "for i in range(5):",
-        "    print(i)"
-      ],
-      "answer": "5 times",
-      "narration": "Quick quiz. How many times will this loop run? The answer is five times."
+      "id": "comparison",
+      "type": "comparison",
+      "title": "Manual vs Automated",
+      "left": {
+        "title": "Manual",
+        "points": [
+          "Open monitoring dashboard",
+          "Check CPU usage",
+          "Identify high utilization"
+        ]
+      },
+      "right": {
+        "title": "Automated",
+        "points": [
+          "Read CPU metrics",
+          "Evaluate threshold",
+          "Return alert status"
+        ]
+      },
+      "takeaway": "Automate repetitive checks.",
+      "narration": "Manual monitoring requires repeated checks. With Python, this same logic can be integrated into an automated monitoring workflow."
     },
     {
       "id": "takeaway",
       "type": "cta",
-      "title": "Write once. Repeat automatically.",
+      "title": "Think Like an Automation Engineer",
       "subtitle": "Learn Python by doing.",
-      "narration": "Loops help you automate repetitive tasks. Practice Python at PowerShell Academy."
+      "narration": "Start with a simple condition, make it reusable, and build toward infrastructure automation. Practice Python at PowerShell Academy."
     }
   ],
   "facebook": {
-    "caption": "Stop repeating code! Learn how Python for loops automate repetitive tasks with this simple animated Python tutorial.",
+    "caption": "Learn how Python can simplify infrastructure monitoring using type conversion, conditions and reusable functions.",
     "hashtags": [
       "#Python",
-      "#PythonForLoops",
-      "#LearnPython",
+      "#Infrastructure",
       "#Automation",
-      "#Coding",
+      "#DevOps",
+      "#Monitoring",
+      "#SQLServer",
       "#PowerShellAcademy"
     ]
   }
