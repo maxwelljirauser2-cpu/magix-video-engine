@@ -1,9 +1,11 @@
 
 {
   "schema_version": "1.2",
-  "series": "Python for Infrastructure Engineers",
-  "episode": "005",
-  "topic": "Build a CPU Alert with Python",
+  "queue_id": "PY001",
+  "template": "concept_demo",
+  "series": "Python Made Simple",
+  "episode": "001",
+  "topic": "What is Python and Why Learn It?",
   "brand": "PowerShell Academy",
   "website": "pylabs.powershellacademy.com",
   "voice": "am_adam",
@@ -12,96 +14,50 @@
     {
       "id": "hook",
       "type": "hook",
-      "title": "Automate CPU Alerts",
-      "subtitle": "Python for Infrastructure Engineers",
-      "narration": "What if Python could automatically tell you when your server CPU is too high?"
+      "title": "Why Learn Python?",
+      "subtitle": "Small code. Big possibilities.",
+      "narration": "What if a few lines of code could automate tasks that normally take you hours?"
     },
     {
-      "id": "transform",
-      "type": "transform",
-      "title": "Convert Monitoring Data",
-      "before": "\"92\"",
-      "before_type": "String",
-      "after": "92",
-      "after_type": "Integer",
-      "operation": "int(cpu)",
+      "id": "concept",
+      "type": "concept",
+      "title": "Meet Python",
+      "description": "A readable programming language for automation, data and AI.",
+      "narration": "Python is a programming language designed to be readable. Engineers use it for automation, data analysis and artificial intelligence."
+    },
+    {
+      "id": "demonstration",
+      "type": "code_output",
+      "title": "Your First Example",
       "code": [
-        "cpu = \"92\"",
-        "cpu = int(cpu)"
+        "print(\"Hello, Python!\")"
       ],
-      "narration": "Imagine our monitoring system returns CPU utilization as text. We convert it into an integer so Python can compare it numerically."
+      "output": "Hello, Python!",
+      "narration": "With just one line, Python can display a message. This is a simple example of how readable Python code can be."
     },
     {
-      "id": "condition",
-      "type": "condition",
-      "title": "Check the Threshold",
-      "condition": "92 > 80",
-      "result": true,
-      "true_output": "ALERT",
-      "false_output": "NORMAL",
-      "code": [
-        "if cpu > 80:",
-        "    print(\"ALERT\")",
-        "else:",
-        "    print(\"NORMAL\")"
-      ],
-      "narration": "Next, Python checks whether CPU utilization exceeds eighty percent. Since ninety-two is greater than eighty, the alert branch is selected."
-    },
-    {
-      "id": "function",
-      "type": "function",
-      "title": "Make It Reusable",
-      "input": "cpu = 92",
-      "process": "check_cpu(92)",
-      "output": "ALERT",
-      "code": [
-        "def check_cpu(cpu):",
-        "    if cpu > 80:",
-        "        return \"ALERT\"",
-        "    return \"NORMAL\""
-      ],
-      "narration": "Instead of repeating this logic, wrap it inside a function. Pass the CPU value into the function, and it returns the server status."
-    },
-    {
-      "id": "comparison",
-      "type": "comparison",
-      "title": "Manual vs Automated",
-      "left": {
-        "title": "Manual",
-        "points": [
-          "Open monitoring dashboard",
-          "Check CPU usage",
-          "Identify high utilization"
-        ]
-      },
-      "right": {
-        "title": "Automated",
-        "points": [
-          "Read CPU metrics",
-          "Evaluate threshold",
-          "Return alert status"
-        ]
-      },
-      "takeaway": "Automate repetitive checks.",
-      "narration": "Manual monitoring requires repeated checks. With Python, this same logic can be integrated into an automated monitoring workflow."
+      "id": "reinforce",
+      "type": "concept",
+      "title": "What Can You Build?",
+      "description": "Automation scripts, monitoring tools and AI applications.",
+      "narration": "As you learn more, you can build tools that monitor servers, process information and automate repetitive tasks."
     },
     {
       "id": "takeaway",
       "type": "cta",
-      "title": "Think Like an Automation Engineer",
+      "title": "Start Your Python Journey",
       "subtitle": "Learn Python by doing.",
-      "narration": "Start with a simple condition, make it reusable, and build toward infrastructure automation. Practice Python at PowerShell Academy."
+      "narration": "Start small and build your skills with PowerShell Academy."
     }
   ],
   "facebook": {
-    "caption": "Learn how Python can simplify infrastructure monitoring using type conversion, conditions and reusable functions.",
+    "caption": "Why should IT professionals learn Python? Discover how a simple programming language can open the door to automation, infrastructure engineering and AI. Start learning at pylabs.powershellacademy.com",
     "hashtags": [
       "#Python",
-      "#Infrastructure",
+      "#LearnPython",
+      "#PythonForBeginners",
       "#Automation",
-      "#DevOps",
-      "#Monitoring",
-      "#SQLServer",
+      "#Infrastructure",
       "#PowerShellAcademy"
     ]
   }
