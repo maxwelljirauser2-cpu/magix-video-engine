@@ -16,6 +16,35 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # NEW: Cache dependencies and AI models
+      - name: Cache dependencies and AI models
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/huggingface
+            ~/.cache/torch
+          key: magix-v4-${{ runner.os }}-py311-v1
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            ffmpeg \
+            libcairo2-dev \
+            libpango1.0-dev \
+            pkg-config \
+            python3-dev \
+            fonts-dejavu-core \
+            fonts-dejavu-mono \
+            espeak-ng \
+            libsndfile1
 
       - name: Install system dependencies
         run: |
