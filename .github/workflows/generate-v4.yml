@@ -364,3 +364,10 @@ jobs:
           path: facebook_publish_result.json
           retention-days: 30
           if-no-files-found: ignore
+
+      
+      - name: Recover queue after workflow failure
+        if: ${{ failure() }}
+        run: |
+          python3 recover_queue.py
+
