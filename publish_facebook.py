@@ -177,6 +177,54 @@ def publish_reel():
     )
 
     queue_id = storyboard["queue_id"]
+
+    
+    # Check persistent publishing receipt
+
+    subprocess.run(
+        ["git", "fetch", "origin", "main"],
+        check=True
+    )
+
+    receipt_path = f"publishing_receipts/{queue_id}.json"
+
+    existing_receipt = subprocess.run(
+        [
+            "git", "show",
+            f"origin/main:{receipt_path}"
+        ],
+        capture_output=True,
+        text=True
+    )
+
+    if existing_receipt.returncode == 0:
+
+        previous = json.loads(existing_receipt.stdout)
+
+        print("Existing Facebook publishing receipt found.")
+        print("Previous status:", previous.get("status"))
+        print("Facebook Video ID:", previous.get("video_id"))
+
+        raise RuntimeError(
+            f"Publishing blocked for {queue_id}. "
+            "Review the existing receipt before retrying."
+        )
+
+    # Distinguish missing receipt from other Git errors
+    tree = subprocess.check_output(
+        [
+            "git", "ls-tree", "-r", "--name-only",
+            "origin/main", "--", receipt_path
+        ],
+        text=True
+    )
+
+    if tree.strip():
+        raise RuntimeError(
+            "Existing receipt could not be read."
+        )
+
+    
     title = storyboard["topic"]
 
     facebook = storyboard["facebook"]
