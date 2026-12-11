@@ -1,53 +1,64 @@
 {
   "schema_version": "1.2",
-  "queue_id": "PY001",
-  "template": "concept_demo",
+  "queue_id": "PY002",
+  "template": "code_walkthrough",
   "series": "Python Made Simple",
-  "episode": "001",
-  "topic": "What is Python and Why Learn It?",
+  "episode": "002",
+  "topic": "Your First Python Hello World Program",
   "brand": "PowerShell Academy",
   "website": "pylabs.powershellacademy.com",
   "voice": "am_adam",
   "speed": 0.95,
   "scenes": [
     {
-      "id": "scene_1",
+      "id": "scene_hook",
       "type": "hook",
-      "title": "What is Python?",
-      "subtitle": "Why infrastructure engineers and admins learn it",
-      "narration": "Why do system administrators and IT professionals rely on Python every single day?"
+      "title": "Hello World",
+      "subtitle": "Your first Python program",
+      "narration": "How do you make Python talk to the world for the very first time?"
     },
     {
-      "id": "scene_2",
+      "id": "scene_concept",
       "type": "concept",
-      "title": "Automate and Analyze",
-      "description": "Python is a readable programming language used for automation, infrastructure tasks, and data analysis.",
-      "narration": "Python combines clean, readable syntax with immense power, letting you automate repetitive tasks and manage servers with ease."
+      "title": "The Print Function",
+      "description": "The print function displays text on the screen.",
+      "narration": "The print function tells Python to output text directly to your terminal."
     },
     {
-      "id": "scene_3",
-      "type": "variable",
-      "title": "Simple Syntax",
-      "variable": "task",
-      "value": "automate",
-      "code": ["task = \"automate\""],
-      "narration": "Writing code in Python feels like writing plain English, making it fast to learn and maintain."
+      "id": "scene_demo",
+      "type": "code_output",
+      "title": "Running Hello World",
+      "code": [
+        "print(\"Hello World!\")"
+      ],
+      "output": "Hello World!",
+      "narration": "Passing text inside quotation marks displays your message instantly."
     },
     {
-      "id": "scene_4",
+      "id": "scene_quiz",
+      "type": "quiz",
+      "question": "What will Python print?",
+      "code": [
+        "print(\"Python Academy\")"
+      ],
+      "answer": "Python Academy",
+      "narration": "Quick quiz. What will Python output for this code? The answer is Python Academy."
+    },
+    {
+      "id": "scene_cta",
       "type": "cta",
-      "title": "Start Learning Today",
-      "subtitle": "Master IT automation with Python.",
-      "narration": "Build your automation skills today by practicing at PowerShell Academy."
+      "title": "Learn by Doing",
+      "subtitle": "Practice Python today.",
+      "narration": "Try writing your first program today at PowerShell Academy, pylabs.powershellacademy.com."
     }
   ],
   "facebook": {
-    "caption": "Discover why Python is an essential tool for system administrators, infrastructure engineers, and IT pros! Learn how simple syntax helps you automate daily tasks. Visit pylabs.powershellacademy.com to start learning.",
+    "caption": "Take your very first step into programming by writing your first Python Hello World program. Discover how simple it is to display text on screen and start your automation journey today at pylabs.powershellacademy.com.",
     "hashtags": [
       "#Python",
       "#PowerShellAcademy",
-      "#ITAutomation",
-      "#SystemAdmin",
+      "#PythonProgramming",
+      "#LearnPython",
       "#CodingForBeginners"
     ]
   }
