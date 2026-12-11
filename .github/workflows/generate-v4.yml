@@ -329,6 +329,14 @@ jobs:
           compression-level: 0
           retention-days: 7
           if-no-files-found: error
+      
+      - name: Mark lesson as rendered
+        run: |
+          python update_queue.py rendered
+
+          git add publishing_queue.json
+          git commit -m "Mark lesson as rendered"
+          git push origin HEAD:main
 
       - name: Publish Facebook Reel
         env:
