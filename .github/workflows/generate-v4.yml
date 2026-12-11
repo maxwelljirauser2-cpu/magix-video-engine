@@ -346,6 +346,16 @@ jobs:
         run: |
           python publish_facebook.py
 
+       
+      - name: Mark lesson as published
+        run: |
+          python update_queue.py published
+
+          git add publishing_queue.json
+          git commit -m "Mark lesson as published on Facebook"
+          git push origin HEAD:main
+
+
       - name: Save Facebook publishing result
         if: always()
         uses: actions/upload-artifact@v4
