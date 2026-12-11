@@ -19,7 +19,11 @@
       "series": "Python Made Simple",
       "topic": "Your First Python Hello World Program",
       "template": "code_walkthrough",
-      "status": "pending"
+      "status": "processing",
+      "processing_started_at": "2026-12-11T17:22:30.242830+00:00",
+      "github_run_id": "48835498958",
+      "attempts": 1,
+      "updated_at": "2026-12-11T17:22:30.242844+00:00"
     },
     {
       "id": "PY003",
