@@ -3,6 +3,7 @@ import os
 import json
 import time
 import sys
+import subprocess
 from pathlib import Path
 from urllib.parse import urlencode, urlparse
 from urllib.request import Request, urlopen
@@ -88,12 +89,62 @@ def graph_get(endpoint, parameters):
     )
 
 
+
 def save_result(result):
 
+    # Save local publishing result
     RESULT_FILE.write_text(
         json.dumps(result, indent=2),
         encoding="utf-8"
     )
+
+    # Persistent receipts directory
+    receipt_dir = Path("publishing_receipts")
+    receipt_dir.mkdir(exist_ok=True)
+
+    queue_id = result["queue_id"]
+    receipt_file = receipt_dir / f"{queue_id}.json"
+
+    receipt_file.write_text(
+        json.dumps(result, indent=2) + "\n",
+        encoding="utf-8"
+    )
+
+    # Persist receipt to GitHub
+    subprocess.run(
+        ["git", "add", str(receipt_file)],
+        check=True
+    )
+
+    changes = subprocess.run(
+        ["git", "diff", "--cached", "--quiet"]
+    )
+
+    if changes.returncode == 0:
+        return
+
+    if changes.returncode != 1:
+        raise RuntimeError("Unable to check Git changes.")
+
+    subprocess.run(
+        [
+            "git", "commit", "-m",
+            f"Facebook receipt: {queue_id} - "
+            f"{result['status']}"
+        ],
+        check=True
+    )
+
+    subprocess.run(
+        ["git", "push", "origin", "HEAD:main"],
+        check=True
+    )
+
+    print(
+        f"Persistent receipt saved: "
+        f"{queue_id} - {result['status']}"
+    )
+
 
 
 # ==========================================
