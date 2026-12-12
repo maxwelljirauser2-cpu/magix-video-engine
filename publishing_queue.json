@@ -33,12 +33,14 @@
       "series": "Python Made Simple",
       "topic": "Understanding Python Variables",
       "template": "concept_demo",
-      "status": "rendered",
+      "status": "failed",
       "processing_started_at": "2026-12-12T03:42:24.229796+00:00",
       "github_run_id": "48926602644",
       "attempts": 1,
-      "updated_at": "2026-12-12T03:43:36.140572+00:00",
-      "rendered_at": "2026-12-12T03:43:36.140563+00:00"
+      "updated_at": "2026-12-12T03:43:38.292132+00:00",
+      "rendered_at": "2026-12-12T03:43:36.140563+00:00",
+      "failed_at": "2026-12-12T03:43:38.292132+00:00",
+      "recovery_reason": "Workflow failed without a saved Facebook receipt."
     },
     {
       "id": "PY004",
