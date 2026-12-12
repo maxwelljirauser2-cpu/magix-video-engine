@@ -47,11 +47,12 @@
       "series": "Python Made Simple",
       "topic": "Python Integer Data Type",
       "template": "concept_demo",
-      "status": "processing",
+      "status": "rendered",
       "processing_started_at": "2026-12-12T04:39:23.234020+00:00",
       "github_run_id": "48931890883",
       "attempts": 1,
-      "updated_at": "2026-12-12T04:39:23.234037+00:00"
+      "updated_at": "2026-12-12T04:41:08.746706+00:00",
+      "rendered_at": "2026-12-12T04:41:08.746697+00:00"
     },
     {
       "id": "PY005",
