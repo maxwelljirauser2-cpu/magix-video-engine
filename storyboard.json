@@ -1,10 +1,10 @@
 {
   "schema_version": "1.2",
-  "queue_id": "PY002",
-  "template": "code_walkthrough",
+  "queue_id": "PY003",
+  "template": "concept_demo",
   "series": "Python Made Simple",
-  "episode": "002",
-  "topic": "Your First Python Hello World Program",
+  "episode": "003",
+  "topic": "Understanding Python Variables",
   "brand": "PowerShell Academy",
   "website": "pylabs.powershellacademy.com",
   "voice": "am_adam",
@@ -13,53 +13,43 @@
     {
       "id": "scene_hook",
       "type": "hook",
-      "title": "Hello World",
-      "subtitle": "Your first Python program",
-      "narration": "How do you make Python talk to the world for the very first time?"
+      "title": "Python Variables",
+      "subtitle": "Give your data a name",
+      "narration": "How does Python remember information while running a script?"
     },
     {
       "id": "scene_concept",
       "type": "concept",
-      "title": "The Print Function",
-      "description": "The print function displays text on the screen.",
-      "narration": "The print function tells Python to output text directly to your terminal."
+      "title": "What is a Variable?",
+      "description": "A variable acts as a labeled container that stores data in memory.",
+      "narration": "Variables give us a simple way to store and reference values in our programs."
     },
     {
-      "id": "scene_demo",
-      "type": "code_output",
-      "title": "Running Hello World",
-      "code": [
-        "print(\"Hello World!\")"
-      ],
-      "output": "Hello World!",
-      "narration": "Passing text inside quotation marks displays your message instantly."
-    },
-    {
-      "id": "scene_quiz",
-      "type": "quiz",
-      "question": "What will Python print?",
-      "code": [
-        "print(\"Python Academy\")"
-      ],
-      "answer": "Python Academy",
-      "narration": "Quick quiz. What will Python output for this code? The answer is Python Academy."
+      "id": "scene_variable",
+      "type": "variable",
+      "title": "Storing Metrics",
+      "variable": "cpu_usage",
+      "value": 85,
+      "code": ["cpu_usage = 85"],
+      "narration": "Python assigns the number eighty-five to the variable cpu_usage using the equals sign."
     },
     {
       "id": "scene_cta",
       "type": "cta",
       "title": "Learn by Doing",
-      "subtitle": "Practice Python today.",
-      "narration": "Try writing your first program today at PowerShell Academy, pylabs.powershellacademy.com."
+      "subtitle": "Practice Python variables today.",
+      "narration": "Try creating your own variables and practice writing code at PowerShell Academy."
     }
   ],
   "facebook": {
-    "caption": "Take your very first step into programming by writing your first Python Hello World program. Discover how simple it is to display text on screen and start your automation journey today at pylabs.powershellacademy.com.",
+    "caption": "Struggling to understand how Python stores information? Learn how to use variables to give your data a name and build robust automation scripts. Visit pylabs.powershellacademy.com to start learning today!",
     "hashtags": [
       "#Python",
       "#PowerShellAcademy",
       "#PythonProgramming",
-      "#LearnPython",
-      "#CodingForBeginners"
+      "#CodingForBeginners",
+      "#ITAutomation",
+      "#SystemAdministration"
     ]
   }
 }
