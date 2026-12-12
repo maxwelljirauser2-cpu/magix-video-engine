@@ -1,57 +1,65 @@
 {
   "schema_version": "1.2",
-  "queue_id": "PY001",
-  "template": "concept_demo",
+  "queue_id": "PY002",
+  "template": "code_walkthrough",
   "series": "Python Made Simple",
-  "episode": "001",
-  "topic": "What is Python and Why Learn It?",
+  "episode": "002",
+  "topic": "Your First Python Hello World Program",
   "brand": "PowerShell Academy",
   "website": "pylabs.powershellacademy.com",
   "voice": "am_adam",
   "speed": 0.95,
   "scenes": [
     {
-      "id": "scene_1",
+      "id": "scene_hook",
       "type": "hook",
-      "title": "What is Python?",
-      "subtitle": "Why Learn It Today?",
-      "narration": "Ever wondered why Python powers everything from web servers to AI automation?"
+      "title": "Hello World",
+      "subtitle": "Your first Python program",
+      "narration": "How do you make Python talk to the world for the very first time?"
     },
     {
-      "id": "scene_2",
+      "id": "scene_concept",
       "type": "concept",
-      "title": "Simple and Powerful",
-      "description": "Python is a high-level programming language designed for readability and speed of development.",
-      "narration": "Python combines simple syntax with immense power, making it ideal for both beginners and infrastructure engineers."
+      "title": "The Print Function",
+      "description": "The print function sends text directly to the terminal screen.",
+      "narration": "Python uses a built-in command called print to display messages on your screen."
     },
     {
-      "id": "scene_3",
-      "type": "variable",
-      "title": "Clean Code",
-      "variable": "language",
-      "value": "Python",
+      "id": "scene_code",
+      "type": "code_output",
+      "title": "Running Hello World",
       "code": [
-        "language = \"Python\""
+        "print(\"Hello, World!\")"
       ],
-      "narration": "Writing readable code lets you solve complex system administration tasks with fewer lines."
+      "output": "Hello, World!",
+      "narration": "When you run this line of code, Python prints the greeting to the terminal."
     },
     {
-      "id": "scene_4",
+      "id": "scene_quiz",
+      "type": "quiz",
+      "question": "What function displays text in Python?",
+      "code": [
+        "print(\"Hello, World!\")"
+      ],
+      "answer": "print",
+      "narration": "Quick quiz. Which function displays text in Python? The answer is print."
+    },
+    {
+      "id": "scene_cta",
       "type": "cta",
-      "title": "Start Learning Today",
-      "subtitle": "Build practical automation skills.",
-      "narration": "Start mastering Python automation today at PowerShell Academy."
+      "title": "Learn by Doing",
+      "subtitle": "Practice Python today.",
+      "narration": "Try writing your first script yourself at PowerShell Academy, pylabs.powershellacademy.com."
     }
   ],
   "facebook": {
-    "caption": "Curious why Python is the go-to language for system administrators and automation engineers? Learn the fundamentals and start building real-world automation scripts today at pylabs.powershellacademy.com.",
+    "caption": "Take your first step into Python programming by writing your very first Hello World script! Learn how the print function displays text in the terminal. Practice this and more at pylabs.powershellacademy.com.",
     "hashtags": [
       "#Python",
       "#PowerShellAcademy",
-      "#SystemAdmin",
-      "#Automation",
+      "#PythonProgramming",
       "#CodingForBeginners",
-      "#TechEducation"
+      "#LearnToCode"
     ]
   }
 }
