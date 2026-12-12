@@ -5,14 +5,17 @@
       "series": "Python Made Simple",
       "topic": "What is Python and Why Learn It?",
       "template": "concept_demo",
-      "status": "rendered",
+      "status": "published",
       "processing_started_at": "2026-12-12T05:57:36.634645+00:00",
       "github_run_id": "48938957923",
       "attempts": 2,
-      "updated_at": "2026-12-12T05:59:06.910099+00:00",
+      "updated_at": "2026-12-12T05:59:42.180891+00:00",
       "rendered_at": "2026-12-12T05:59:06.910087+00:00",
       "failed_at": "2026-12-11T17:10:54.037919+00:00",
-      "recovery_reason": "Workflow failed without a saved Facebook receipt."
+      "recovery_reason": "Workflow failed without a saved Facebook receipt.",
+      "facebook_video_id": "1901087667744265",
+      "facebook_reel_url": "https://www.facebook.com/reel/1901087667744265",
+      "published_at": "2026-12-12T05:59:42.180880+00:00"
     },
     {
       "id": "PY002",
