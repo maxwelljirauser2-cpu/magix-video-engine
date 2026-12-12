@@ -1,55 +1,66 @@
 {
   "schema_version": "1.2",
-  "queue_id": "PY003",
+  "queue_id": "PY004",
   "template": "concept_demo",
   "series": "Python Made Simple",
-  "episode": "003",
-  "topic": "Understanding Python Variables",
+  "episode": "004",
+  "topic": "Python Integer Data Type",
   "brand": "PowerShell Academy",
   "website": "pylabs.powershellacademy.com",
   "voice": "am_adam",
   "speed": 0.95,
   "scenes": [
     {
-      "id": "scene_hook",
+      "id": "scene_1",
       "type": "hook",
-      "title": "Python Variables",
-      "subtitle": "Give your data a name",
-      "narration": "How does Python remember information while running a script?"
+      "title": "Python Integer Data Type",
+      "subtitle": "Counting without fractions",
+      "narration": "How does Python represent whole numbers like server counts or error counts?"
     },
     {
-      "id": "scene_concept",
+      "id": "scene_2",
       "type": "concept",
-      "title": "What is a Variable?",
-      "description": "A variable acts as a labeled container that stores data in memory.",
-      "narration": "Variables give us a simple way to store and reference values in our programs."
+      "title": "What is an Integer?",
+      "description": "An integer is a whole number without a decimal point, positive, negative, or zero.",
+      "narration": "An integer is simply a whole number without any decimal component."
     },
     {
-      "id": "scene_variable",
+      "id": "scene_3",
       "type": "variable",
-      "title": "Storing Metrics",
-      "variable": "cpu_usage",
-      "value": 85,
-      "code": ["cpu_usage = 85"],
-      "narration": "Python assigns the number eighty-five to the variable cpu_usage using the equals sign."
+      "title": "Store an Integer",
+      "variable": "error_count",
+      "value": 42,
+      "code": ["error_count = 42"],
+      "narration": "Python stores whole numbers in integer variables for fast mathematical operations."
     },
     {
-      "id": "scene_cta",
+      "id": "scene_4",
+      "type": "code_output",
+      "title": "Check Data Type",
+      "code": [
+        "error_count = 42",
+        "print(type(error_count))"
+      ],
+      "output": "<class 'int'>",
+      "narration": "The built-in type function confirms that forty-two belongs to the int class."
+    },
+    {
+      "id": "scene_5",
       "type": "cta",
       "title": "Learn by Doing",
-      "subtitle": "Practice Python variables today.",
-      "narration": "Try creating your own variables and practice writing code at PowerShell Academy."
+      "subtitle": "Practice integers today.",
+      "narration": "Try creating your own integer variables at PowerShell Academy, pylabs.powershellacademy.com."
     }
   ],
   "facebook": {
-    "caption": "Struggling to understand how Python stores information? Learn how to use variables to give your data a name and build robust automation scripts. Visit pylabs.powershellacademy.com to start learning today!",
+    "caption": "Master the Python integer data type! Learn how whole numbers work and how to use them in your infrastructure scripts. Practice now at pylabs.powershellacademy.com.",
     "hashtags": [
       "#Python",
       "#PowerShellAcademy",
       "#PythonProgramming",
       "#CodingForBeginners",
-      "#ITAutomation",
-      "#SystemAdministration"
+      "#SysAdmin",
+      "#LearnPython"
     ]
   }
 }
