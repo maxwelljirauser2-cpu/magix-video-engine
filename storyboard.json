@@ -1,10 +1,10 @@
 {
   "schema_version": "1.2",
-  "queue_id": "PY004",
+  "queue_id": "PY001",
   "template": "concept_demo",
   "series": "Python Made Simple",
-  "episode": "004",
-  "topic": "Python Integer Data Type",
+  "episode": "001",
+  "topic": "What is Python and Why Learn It?",
   "brand": "PowerShell Academy",
   "website": "pylabs.powershellacademy.com",
   "voice": "am_adam",
@@ -13,54 +13,45 @@
     {
       "id": "scene_1",
       "type": "hook",
-      "title": "Python Integer Data Type",
-      "subtitle": "Counting without fractions",
-      "narration": "How does Python represent whole numbers like server counts or error counts?"
+      "title": "What is Python?",
+      "subtitle": "Why Learn It Today?",
+      "narration": "Ever wondered why Python powers everything from web servers to AI automation?"
     },
     {
       "id": "scene_2",
       "type": "concept",
-      "title": "What is an Integer?",
-      "description": "An integer is a whole number without a decimal point, positive, negative, or zero.",
-      "narration": "An integer is simply a whole number without any decimal component."
+      "title": "Simple and Powerful",
+      "description": "Python is a high-level programming language designed for readability and speed of development.",
+      "narration": "Python combines simple syntax with immense power, making it ideal for both beginners and infrastructure engineers."
     },
     {
       "id": "scene_3",
       "type": "variable",
-      "title": "Store an Integer",
-      "variable": "error_count",
-      "value": 42,
-      "code": ["error_count = 42"],
-      "narration": "Python stores whole numbers in integer variables for fast mathematical operations."
+      "title": "Clean Code",
+      "variable": "language",
+      "value": "Python",
+      "code": [
+        "language = \"Python\""
+      ],
+      "narration": "Writing readable code lets you solve complex system administration tasks with fewer lines."
     },
     {
       "id": "scene_4",
-      "type": "code_output",
-      "title": "Check Data Type",
-      "code": [
-        "error_count = 42",
-        "print(type(error_count))"
-      ],
-      "output": "<class 'int'>",
-      "narration": "The built-in type function confirms that forty-two belongs to the int class."
-    },
-    {
-      "id": "scene_5",
       "type": "cta",
-      "title": "Learn by Doing",
-      "subtitle": "Practice integers today.",
-      "narration": "Try creating your own integer variables at PowerShell Academy, pylabs.powershellacademy.com."
+      "title": "Start Learning Today",
+      "subtitle": "Build practical automation skills.",
+      "narration": "Start mastering Python automation today at PowerShell Academy."
     }
   ],
   "facebook": {
-    "caption": "Master the Python integer data type! Learn how whole numbers work and how to use them in your infrastructure scripts. Practice now at pylabs.powershellacademy.com.",
+    "caption": "Curious why Python is the go-to language for system administrators and automation engineers? Learn the fundamentals and start building real-world automation scripts today at pylabs.powershellacademy.com.",
     "hashtags": [
       "#Python",
       "#PowerShellAcademy",
-      "#PythonProgramming",
+      "#SystemAdmin",
+      "#Automation",
       "#CodingForBeginners",
-      "#SysAdmin",
-      "#LearnPython"
+      "#TechEducation"
     ]
   }
 }
