@@ -22,14 +22,17 @@
       "series": "Python Made Simple",
       "topic": "Your First Python Hello World Program",
       "template": "code_walkthrough",
-      "status": "rendered",
+      "status": "published",
       "processing_started_at": "2026-12-12T11:07:08.398692+00:00",
       "github_run_id": "48966757883",
       "attempts": 2,
-      "updated_at": "2026-12-12T11:08:22.486852+00:00",
+      "updated_at": "2026-12-12T11:08:57.517986+00:00",
       "rendered_at": "2026-12-12T11:08:22.486838+00:00",
       "failed_at": "2026-12-11T17:24:20.686674+00:00",
-      "recovery_reason": "Workflow failed without a saved Facebook receipt."
+      "recovery_reason": "Workflow failed without a saved Facebook receipt.",
+      "facebook_video_id": "1932315454422496",
+      "facebook_reel_url": "https://www.facebook.com/reel/1932315454422496",
+      "published_at": "2026-12-12T11:08:57.517973+00:00"
     },
     {
       "id": "PY003",
