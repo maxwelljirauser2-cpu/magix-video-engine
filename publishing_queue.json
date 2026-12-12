@@ -47,14 +47,17 @@
       "series": "Python Made Simple",
       "topic": "Python Integer Data Type",
       "template": "concept_demo",
-      "status": "rendered",
+      "status": "published",
       "processing_started_at": "2026-12-12T05:51:44.605376+00:00",
       "github_run_id": "48938435297",
       "attempts": 2,
-      "updated_at": "2026-12-12T05:53:25.150097+00:00",
+      "updated_at": "2026-12-12T05:54:06.384273+00:00",
       "rendered_at": "2026-12-12T05:53:25.150087+00:00",
       "failed_at": "2026-12-12T04:41:10.690850+00:00",
-      "recovery_reason": "Workflow failed without a saved Facebook receipt."
+      "recovery_reason": "Workflow failed without a saved Facebook receipt.",
+      "facebook_video_id": "1473488347651082",
+      "facebook_reel_url": "https://www.facebook.com/reel/1473488347651082",
+      "published_at": "2026-12-12T05:54:06.384259+00:00"
     },
     {
       "id": "PY005",
